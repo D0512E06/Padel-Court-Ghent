@@ -42,14 +42,14 @@ first task: reserve a seat at an event.
 
 | Role | Member | Works in a pair with |
 | --- | --- | --- |
-| Releases and repository | TODO: name | TODO: name |
-| Content model and data | TODO: name | TODO: name |
-| The informational task | TODO: name | TODO: name |
-| The transactional task | TODO: name | TODO: name |
-| Design and accessibility | TODO: name | TODO: name |
-| Research and testing | TODO: name | TODO: name |
+| Releases and repository | sanderarryn | WoutHeylen |
+| Content model and data |  WoutHeylen | sanderarryn |
+| The informational task | Larsschroyens | D0512E06 |
+| The transactional task | maaikeboumans | juleever |
+| Design and accessibility | juleever | maaikeboumans |
+| Research and testing | D0512E06 | Larsschroyens |
 
-- **How we share the roles:** TODO: "As the course's default for our team size", or how you do it differently, and why
+- **How we share the roles:** As the course's default for our team size 
 
 ## How we communicate
 
@@ -64,10 +64,10 @@ chat.
 
 </td></tr></table>
 
-- **Where we talk:** TODO: a chat, a call, in person
-- **How quickly we answer a teammate:** TODO:
-- **When and how long we meet:** TODO:
-- **Where we write down what we agreed:** TODO:
+- **Where we talk:**  a group chat
+- **How quickly we answer a teammate:** within 1-2 hours 
+- **When and how long we meet:** Wednesday, 2 hours 
+- **Where we write down what we agreed:** in our group chat 
 
 ## How we decide
 
@@ -81,11 +81,10 @@ team. If we cannot agree in one meeting, the role holder decides and writes a de
 
 </td></tr></table>
 
-- **What a role holder decides alone:** TODO:
-- **What needs the pair:** TODO:
-- **What needs the whole team:** TODO:
-- **How we settle a disagreement, and when we write a decision record:** TODO:
-
+- **What a role holder decides alone:** Small decisions within their own role
+- **What needs the pair:** Decisions that affect the work of both pair members
+- **What needs the whole team:** Major changes to the website, project requirements or deadlines
+- **How we settle a disagreement, and when we write a decision record:** We discuss the issue and vote if we cannot agree
 ## When a pull request is done
 
 <table width="100%"><tr></tr><tr><td>
@@ -105,11 +104,10 @@ The author of a pull request merges it when all of this is true:
 - Its AI note is filled in.
 - The starter's checks have finished. The author read what they say, and fixed what a red check found
   when that was possible.
-- A change to the content model has its migration. Only the content-model pair creates migrations.
+- A change to the content model has its migration. 
 
 We ask a teammate for a review when the author is not sure of a change.
 
-TODO: keep this list or change it, add your own rules, then delete this line.
 
 ## The AI note
 
@@ -129,7 +127,7 @@ Every pull request has the section *AI note: what I asked AI, and what I checked
 heading. The note is one or two lines and has two parts: *What I asked AI* and *What I checked*. When
 no AI tool was used, the note says "No AI used".
 
-- **How we check what an AI tool wrote before we use it:** TODO:
+- **How we check what an AI tool wrote before we use it:** We review the generated code and test it on the preview to make sure it works as intended.
 
 ## When someone stops contributing
 
@@ -145,9 +143,9 @@ and update this agreement.
 
 </td></tr></table>
 
-- **What counts as stopping for us:** TODO: for example no answer for a number of days, or a task left open after its date
-- **What the pair does first:** TODO:
-- **What the whole team does next:** TODO: with a new task and a date
+- **What counts as stopping for us:** Not responding for two days or missing a deadline without informing the team
+- **What the pair does first:** Contact the member directly and ask if they need help
+- **What the whole team does next:** Discuss the situation and agree on a new task and deadline. If the problem continues, redistribute the work
 - **How we record what happened:** We change this agreement when we share the roles or the work again.
 
 ## Agreed by
@@ -164,7 +162,9 @@ member. Update the agreement when a member leaves or joins, or when the roles ch
 
 | Member | Date |
 | --- | --- |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
+| WoutHeylen | 2 december 2026 |
+| Juleever | 2 december 2026|
+| maaikeboumans | 2 december 2026 |
+| Larsschroyens | 2 december 2026 |
+| D0512E06 | 2 december 2026 |
+| sanderarryn | 2 december 2026 |
