@@ -18,17 +18,9 @@ In a team, write under the title who wrote this document, by first name or GitHu
 
 ## What the site is for
 
-<table width="100%"><tr></tr><tr><td>
+Padel-Court-Ghent helps people in Ghent to find and book padel courts, so that they can easily organise a game of padel.
 
-**Guidance.** Write the promise the site makes as one sentence, in the form given below. The
-sentence names no feature and no product. Then describe the organisation or topic the site is about.
-Choose a real organisation only if it knows about the project and agrees.
-
-**Example:** Millbrook Library's events help people in the city to reserve a seat at a free event,
-so that the library knows before each event how many people are coming. Millbrook Library is a
-made-up city library. It runs author talks, a reading group and story hours for children.
-
-</td></tr></table>
+Padel-Court-Ghent is a fictional organisation created by a student team. It focuses on making padel more accessible in Ghent by bringing padel players and available courts together.
 
 - **The promise:** TODO: [Your service] helps [who] to [do what], so that [what the organisation gets].
 - **Who runs it:** TODO:
