@@ -91,4 +91,4 @@ events are full more than a week before they take place.
 | Left out | Why | We look at it again when |
 | --- | --- | --- |
 | Ordering drinks or reserving a bar table online | Players simply walk into the club bar after their match; pre-ordering drinks adds unnecessary complexity right now. | The bar regularly runs out of seating during peak evening hours.|
-| TODO: | TODO: | TODO: |
+| Online opponent matchmaking for solo players| Most players book a court with friends, and building a matchmaking system is out of scope for the first version. | Players frequently ask the staff to help them find a fourth player. |
