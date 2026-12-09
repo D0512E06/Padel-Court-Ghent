@@ -81,14 +81,14 @@ tells the library how many people are coming.
 
 </td></tr></table>
 
-1. **Task 1 (the primary task):** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
-2. **Task 2:** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
+1. **Task 1 (the primary task):** Reserve a padel court and rent optional rackets or balls for a specific time slot.
+   - **Type:** Transactional
+   - **Outcome:** The court and equipment reservation is saved in the system, and the player receives a booking confirmation.
+   - **When it fails:** Players might show up to full courts, or the club runs out of rental rackets and balls because they were not reserved in advance.
+2. **Task 2:** Check available court time slots and rental equipment options
+   - **Type:** informational
+   - **Outcome:** The player knows which courts are free, what gear can be rented, and the opening hours of the club bar.
+   - **When it fails:** Players have to call or visit the club just to ask if a court is free.
 
 **Why task 1 must work first:** TODO: two or three sentences
 
@@ -107,7 +107,7 @@ people, time and budget. If you have nothing to add, write "None".
 - Test data only: made-up names, e-mail addresses and bookings, never real personal data.
 - No payments.
 - Free plans only.
-- TODO: add any other constraint your project has, or write "None".
+- The club has a limited number of courts and rental rackets, and is run by a small staff with no budget for paid booking software.
 
 ## Not in this version
 
@@ -124,5 +124,5 @@ events are full more than a week before they take place.
 
 | Left out | Why | We look at it again when |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
+| Ordering drinks or reserving a bar table online | Players simply walk into the club bar after their match; pre-ordering drinks adds unnecessary complexity right now. | The bar regularly runs out of seating during peak evening hours.|
 | TODO: | TODO: | TODO: |
