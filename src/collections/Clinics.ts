@@ -46,13 +46,14 @@ export const Clinics: CollectionConfig = {
         description: 'If your course gave you a personal code for warm-up 4, put it in this summary.',
       },
     },
-    // Add new clinic fields here, above the time slots list, so they also show above it in /admin.
-{
-  name: 'capacity',
-  type: 'number',
-  min: 1,
-  admin: { description: 'Number of courts we offer' },
-},
+    // Add new clinic fields here:
+    { name: 'equipment', type: 'relationship', relationTo: 'equipment', hasMany: true },
+    {
+      name: 'capacity',
+      type: 'number',
+      min: 1,
+      admin: { description: 'Number of courts we offer' },
+    },
     // The reverse side (a join) of the one-to-many: one clinic has many time slots. The link is stored
     // once, in each time slot's "clinic" field.
     {
