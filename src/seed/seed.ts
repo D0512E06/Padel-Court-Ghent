@@ -89,7 +89,7 @@ export const PAGES = [
     title: 'Padel Court Ghent',
     slug: 'home',
     // No word about the clinic's times here: it is not in the seed, and until you add it the home page
-    // says "Court booking opens soon - check back shortly.".
+    // says "The courts open soon".
     intro:
       'Grab your racket, bring your friends and hit the court! Padel Court Ghent is the perfect place to enjoy the game. Book your court and let the match begin.',
     // No body: everything else on the home page comes from its own record: the clinic, and the pricing

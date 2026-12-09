@@ -1,4 +1,4 @@
-// The repair clinic's list page, where the menu's "Repair clinic" link goes. It lists every clinic
+// The repair clinic's list page, where the menu's "Courts" link goes. It lists every clinic
 // with a link to its own page. Until an editor adds a clinic in /admin, it says so honestly and
 // explains what the clinic will be, instead of showing an empty page.
 import type { Metadata } from 'next'
@@ -17,8 +17,8 @@ export const dynamic = 'force-dynamic'
 const CLINIC_IMAGE = 'clinic-tools'
 
 export const metadata: Metadata = {
-  title: 'Repair clinic',
-  description: 'Book a time slot at the Padel Court Ghent repair clinic and bring your bicycle for a check or a repair.',
+  title: 'Courts',
+  description: 'Book a time slot at Padel Court Ghent and reserve a padel court for your match.',
 }
 
 export default async function ClinicsPage() {
@@ -30,14 +30,14 @@ export default async function ClinicsPage() {
   return (
     <div className="pb-6">
       <PageTitle
-        title="Repair clinic"
-        intro="Bring your bicycle to the clinic for a check or a repair. Book a time slot first, so we are ready for you."
+        title="Courts"
+        intro="Reserve a padel court for your next match. Book a time slot first, so your court is ready for you."
         image={imageFrom(picture)}
       />
       {clinics.length === 0 ? (
         <Notice tone="warning" label="Not open yet" className="max-w-3xl">
-          <p className="font-heading text-xl font-extrabold">Court booking opens soon - check back shortly.</p>
-          <p>When it opens, you can book a time slot on this page and bring your bicycle for a check or a repair.</p>
+          <p className="font-heading text-xl font-extrabold">Court bookings open soon - check back shortly</p>
+          <p>When it opens, you can book a time slot on this page and reserve a padel court for your match.</p>
         </Notice>
       ) : (
         <ul className="grid max-w-3xl gap-block">
