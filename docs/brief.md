@@ -30,56 +30,22 @@ Padel-Court-Ghent is a fictional organisation created by a student team. It focu
 
 ## Its users
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per kind of user. Two or three kinds are enough.
-
-A team fills in the two other tables too: two comparable sites that serve similar users, and the
-questions the team cannot answer yet. Working alone, you may delete those two tables.
-
-**Example:** A parent looks for a story hour and reserves two seats, so that the family knows it has
-a place. The events coordinator opens the reservations of an event, so that she knows how many chairs
-to set out. Not known yet: how many people come without a reservation. We will ask the coordinator to
-count them at two events.
-
-</td></tr></table>
-
 | Kind of user | What they come to do | What they have when it is done |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Padel player | Find and book an available padel court in Ghent | A confirmed booking for a padel court |
+| Padel court manager | Manage court availability and view bookings | An overview of available courts and reservations |
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| https://playtomic.com/padel-courts | 09/12/2026 | Users can search for padel courts and book a time slot |
+| https://meetandplay.nl | 09/12/2026 | Users can discover sports venues and book activities |
 
 | What we do not know yet | How and when we will find out |
 | --- | --- |
-| TODO: | TODO: |
+| Which information is most important to padel players when choosing a court | We will ask potential users for feedback before finalising the website design. |
+
 
 ## The two tasks, ranked
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Task 1 is the primary task: the task that must work before anything else. Write each
-task as an action, with its type. The four types:
-- **Informational:** the user finds and understands something.
-- **Transactional:** the user sends something that the site saves, such as a reservation.
-- **Application:** the user does ongoing work on information that changes.
-- **Platform:** users create content and interact with each other.
-
-Your two tasks have different types, and at least one is transactional. For each task, say what users
-lose when it fails. Then say in two or three sentences why task 1 must work first.
-
-**Example:** 1. Reserve a seat at an event (transactional). Outcome: the reservation is saved for an
-event that still had a seat, and the user sees an honest confirmation. When it fails, the library
-does not know how many people are coming. 2. Find the events of this month that suit you
-(informational). Outcome: the user knows the date, the place and the age group of each event. When it
-fails, a user can still ask at the library's desk. Reserving must work first, because nothing else
-tells the library how many people are coming.
-
-</td></tr></table>
 
 1. **Task 1 (the primary task):** Reserve a padel court and rent optional rackets or balls for a specific time slot.
    - **Type:** Transactional
