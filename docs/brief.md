@@ -1,4 +1,5 @@
 # Project brief
+Written by: Jules and Maaike
 
 The short description of your site: who it is for and what it does. Its reader has never seen your
 site, so write what a stranger needs to understand it. Keep the brief
@@ -22,10 +23,10 @@ Padel-Court-Ghent helps people in Ghent to find and book padel courts, so that t
 
 Padel-Court-Ghent is a fictional organisation created by a student team. It focuses on making padel more accessible in Ghent by bringing padel players and available courts together.
 
-- **The promise:** TODO: [Your service] helps [who] to [do what], so that [what the organisation gets].
-- **Who runs it:** TODO:
-- **What it offers:** TODO:
-- **Real or made up:** TODO:
+- **The promise:** Padel Court Ghent helps local padel players to reserve a court and rent equipment, so that the club knows how many courts and rackets to prepare each day.
+- **Who runs it:** A made-up local padel club and sports bar.
+- **What it offers:** Padel court rentals, equipment rental (padel rackets and balls), and an on-site bar where players can grab a drink and socialize after their match.
+- **Real or made up:** made up
 
 ## Its users
 
