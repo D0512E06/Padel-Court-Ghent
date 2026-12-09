@@ -56,7 +56,7 @@ Padel-Court-Ghent is a fictional organisation created by a student team. It focu
    - **Outcome:** The player knows which courts are free, what gear can be rented, and the opening hours of the club bar.
    - **When it fails:** Players have to call or visit the club just to ask if a court is free.
 
-**Why task 1 must work first:** TODO: two or three sentences
+**Why task 1 must work first:** Reserving a court and gear must work first because preventing double bookings and managing limited rental rackets is the core purpose of the site. Without saved reservations, the club cannot prepare the courts or guarantee equipment for arriving players.
 
 ## Constraints
 
