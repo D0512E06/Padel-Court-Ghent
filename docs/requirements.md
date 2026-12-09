@@ -44,5 +44,5 @@ is saved.
 
 | Id | Requirement | Serves | Check | Result |
 | --- | --- | --- | --- | --- |
-| R1 | A user can view available padel courts for a selected date. | Players want to find a court at a suitable time. | TODO: on the live site, what someone does, and what they must see | TODO: "passed" with the date you checked, or "not yet" with what is missing |
-| R2 | TODO: | TODO: | TODO: | TODO: |
+| R1 | A user can view available padel courts for a selected date. | Players want to find a court at a suitable time. | Open the homepage, select a date and check that available courts and time slots are displayed. | not yet: not tested |
+| R2 | A user can reserve an available padel court and receive a confirmation | Players want to book a court without having to contact the club. We will verify this through user testing. | Select an available court and time slot, enter the required information and confirm the reservation. A booking confirmation is displayed. | not yet: not tested |
