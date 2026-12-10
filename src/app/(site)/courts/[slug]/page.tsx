@@ -93,10 +93,10 @@ export default async function ClinicPage({ params }: Props) {
 
   return (
     <article className="pb-6">
-      <ParentLink href="/courts" label="Repair clinic" current={clinic.name} />
+      <ParentLink href="/courts" label="Courts" current={clinic.name} />
       <PageTitle
         title={clinic.name}
-        intro="Choose a time, book it here, and bring your bicycle for a check or a repair."
+        intro="Choose a time slot and book your padel court for your next match."
         image={imageFrom(picture)}
         className="mt-3 sm:mt-4"
       />
@@ -127,7 +127,7 @@ export default async function ClinicPage({ params }: Props) {
 
         <div className="grid content-start gap-block lg:col-start-1 lg:row-start-1">
           <section aria-labelledby="about" className="grid gap-3">
-            <h2 id="about" className="text-2xl">About the clinic</h2>
+            <h2 id="about" className="text-2xl">About the court</h2>
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
           </section>
                   {(clinic.equipment ?? []).length > 0 && (
