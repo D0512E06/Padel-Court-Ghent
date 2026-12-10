@@ -75,12 +75,35 @@ const clinics = (await payload.find({ collection: 'clinics', sort: 'name', depth
 
       <div className="grid gap-4 sm:grid-cols-3">
         {facts.pricingRule.split('\n').filter(line => line.split('|').length === 3).map((line, index) => {
-          const [price, name, unit] = line.split('|').map(part => part.trim())
+          const [price, name] = line.split('|').map(part => part.trim())
           return (
             <div key={index} className="grid gap-1">
-              <p className="text-3xl font-bold">{price}</p>
-              <p className="font-semibold">{name}</p>
-              <p className="text-sm">{unit}</p>
+              <div className="flex items-baseline gap-2">
+  <p className="text-3xl font-bold">{price}</p>
+  <span className="text-sm">
+    {name === 'Racket rental' ? '/ racket' : '/ hour'}
+  </span>
+</div>
+
+<p className="font-semibold">{name}</p>
+
+{name === 'Off-peak' && (
+  <>
+    <p className="text-sm">Monday – Friday</p>
+    <p className="text-sm">Before 17:00</p>
+  </>
+)}
+
+{name === 'Peak' && (
+  <>
+    <p className="text-sm">Monday – Friday from 17:00</p>
+    <p className="text-sm">Weekends: all day</p>
+  </>
+)}
+
+{name === 'Racket rental' && (
+  <p className="text-sm">Per session</p>
+)}
             </div>
           )
         })}

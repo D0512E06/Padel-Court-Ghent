@@ -38,6 +38,9 @@ export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
       <ul className="grid gap-3 sm:grid-cols-2">
         {slots.map((slot) => {
           const full = slot.placesLeft <= 0
+          const hour = Number(slot.label.match(/(\d{2}):\d{2}$/)?.[1])
+const weekend = /^(Saturday|Sunday)/.test(slot.label)
+const price = weekend || hour >= 17 ? 36 : 28
           return (
             <li key={slot.id} className="grid">
               <label
@@ -61,10 +64,15 @@ export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
                   disabled={full}
                   required
                 />
-                <span className="grid">
-                  <span className="font-semibold">{slot.label}</span>
-                  <span className={full ? 'font-semibold' : 'text-ink-soft'}>{placesLabel(slot.placesLeft)}</span>
-                </span>
+                <span className="grid flex-1">
+  <span className="font-semibold">{slot.label}</span>
+  <span className="flex items-center justify-between gap-2">
+    <span className={full ? 'font-semibold' : 'text-ink-soft'}>
+      {placesLabel(slot.placesLeft)}
+    </span>
+    <span className="font-semibold">€{price}</span>
+  </span>
+</span>
               </label>
             </li>
           )
