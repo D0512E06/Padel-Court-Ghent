@@ -24,8 +24,8 @@ export default async function HomePage() {
   // One after the other, not all at once: simple to read, and quick enough for a page this small.
   const home = (await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, limit: 1 })).docs[0]
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: HOME_IMAGE } }, limit: 1 })).docs[0]
-  // The newest clinic: the one a user can book now.
-  const clinic = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 1 })).docs[0]
+  // Retrieve the available courts from the database.
+const clinics = (await payload.find({ collection: 'clinics', sort: 'name', depth: 0, limit: 100 })).docs
   // The facts several pages share, such as the pricing rule (src/globals/SiteFacts.ts).
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
@@ -36,34 +36,62 @@ export default async function HomePage() {
         text={home?.intro}
         image={imageFrom(picture)}
         actions={
-          <ButtonLink href={clinic ? `/courts/${clinic.slug}` : '/courts'} size="lg">
+          <ButtonLink href="/courts" size="lg">
             Courts
           </ButtonLink>
         }
       />
 
       <section aria-labelledby="clinic" className="grid gap-block">
-        <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
+        <div className="grid gap-4">
+  <h2 id="clinic" className="text-2xl">Our courts</h2>
+  <p>Choose your preferred court and book a time slot.</p>
+
+  {clinics.length > 0 ? (
+    <div className="grid gap-6 sm:grid-cols-2">
+      {clinics.map((clinic) => (
+        <div key={clinic.id} className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
           <Badge tone="coral">Practise here</Badge>
-          <h2 id="clinic" className="text-2xl">Courts</h2>
-          {clinic ? (
-            <>
-              <p className="font-semibold">{clinic.name} · {formatWhen(clinic)}</p>
-              <p>{clinic.summary}</p>
-              <ButtonLink href={`/courts/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
-            </>
-          ) : (
-            <>
-              <p className="font-semibold">Court bookings open soon - check back shortly</p>
-              <p>When they open, you can book 60 or 90 minutes here for your group.</p>
-            </>
-          )}
+          <h3 className="text-xl font-semibold">{clinic.name}</h3>
+          <p className="font-semibold">{formatWhen(clinic)}</p>
+          <p>{clinic.summary}</p>
+          <ButtonLink href={`/courts/${clinic.slug}`} className="w-fit">
+            Book a time slot
+          </ButtonLink>
         </div>
-        {facts.pricingRule && (
-          <Notice>
-            <p>{facts.pricingRule}</p>
-          </Notice>
-        )}
+      ))}
+    </div>
+  ) : (
+    <>
+      <p className="font-semibold">Court bookings open soon - check back shortly</p>
+      <p>When they open, you can book 60 or 90 minutes here for your group.</p>
+    </>
+  )}
+</div>
+       {facts.pricingRule && (
+  <Notice>
+    <div className="grid gap-4">
+      <h2 className="text-2xl">Court rental prices</h2>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        {facts.pricingRule.split('\n').filter(line => line.split('|').length === 3).map((line, index) => {
+          const [price, name, unit] = line.split('|').map(part => part.trim())
+          return (
+            <div key={index} className="grid gap-1">
+              <p className="text-3xl font-bold">{price}</p>
+              <p className="font-semibold">{name}</p>
+              <p className="text-sm">{unit}</p>
+            </div>
+          )
+        })}
+      </div>
+
+      {facts.pricingRule.split('\n').filter(line => line.split('|').length !== 3).map((line, index) => (
+        <p key={index}>{line}</p>
+      ))}
+    </div>
+  </Notice>
+)}
       </section>
     </div>
   )
