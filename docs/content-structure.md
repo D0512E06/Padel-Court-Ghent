@@ -24,22 +24,6 @@ own task replaces the booking example.
 
 ## Content inventory
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per piece of content the site needs, and add a row for each further
-piece. Start with the content each user task needs. The columns:
-- **Content:** the piece of content, with anything you do not know about it yet.
-- **User question:** what the user needs to decide or do.
-- **Source:** the evidence you can check the content against.
-- **Kept up to date by:** the role you propose for it.
-- **Pages:** the pages that show it.
-- **Status:** to write, written or checked.
-
-**Example:** Event dates, times and seats. User question: when is it, and is there room? Source: the
-library's events calendar. Kept up to date by: the events coordinator, in `/admin`. Pages: the events
-list and each event's page. Status: checked.
-
-</td></tr></table>
 
 | Content | User question | Source | Kept up to date by (a role) | Pages | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -50,26 +34,6 @@ list and each event's page. Status: checked.
 | Club lounge & contact details | Where is the club located and can I get a drink after playing? | Club info in /admin | Club manager | About, Contact | checked |
 
 ## Content model
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Draw the model before you build it. Then write here:
-- each collection with its fields. Your model has at least four collections of your own topic;
-  users, media and pages do not count;
-- each relation between two collections: one-to-many or many-to-many;
-- your one many-to-many relation, and the page that shows it from each side;
-- a picture of your drawing. A photo of a paper drawing is fine.
-
-Upload the picture to the `docs/` folder on GitHub (**Add file**, then **Upload files**), and show
-it with a line such as `![Our content model](content-model.jpg)`. Give the file a name without
-spaces, and write that name with the same capitals. Keep faces and names out of the photo.
-
-**Example:** Events: title, date, start time, seats, age group. Speakers: name, short biography.
-Rooms: name, floor. Reservations: name, e-mail address. Each event takes place in one room, and
-each reservation is for one event (both one-to-many). Events and speakers are many-to-many: each
-event's page lists its speakers, and each speaker's page lists their events.
-
-</td></tr></table>
 
 | Collection | Its fields |
 | --- | --- |
@@ -89,18 +53,6 @@ event's page lists its speakers, and each speaker's page lists their events.
 
 ## Sitemap
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** List your 6 to 9 pages in the first table, one row each. A page counts when a user can
-reach it from the home page through links. A page that shows one record, such as each event's own
-page, counts once. The three pages in the second table do not count towards the 6 to 9: give their
-addresses.
-
-**Example:** Events (`/events`): the list of coming events, with its filters. It leads to each
-event's page (`/events/<slug>`), which shows the seats left and the reservation form.
-
-</td></tr></table>
-
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
 | Home | `/` | Introduces Padel Court Ghent, highlights Indoor and Outdoor courts, and shows rental prices | Courts, Court detail pages, About, Contact |
@@ -119,45 +71,19 @@ event's page (`/events/<slug>`), which shows the seats left and the reservation 
 
 ## Navigation labels
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** List the words in your main menu, in the order they appear. Choose the words your
-users use, and give your reason where a choice was not obvious.
-
-**Example:** "Home", "What's on", "Speakers", "Visit us", "About". We chose "What's on" over
-"Events" because users ask the library's desk "what's on this week?".
-
-</td></tr></table>
-
 - **The words in our main menu:** "Home", "Courts", "About", "Contact"
 - **Why users will understand these words:** These are standard, self-explanatory terms that match what padel players look for immediately: "Courts" takes them straight to reserving a court, while "About" and "Contact" answer questions about equipment rentals, the club lounge, and the location in Ghent.
 
 ## Each user task, step by step
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write a numbered list per task, and add a line for each step. Each step names the
-page, what the user does and what they see next. The last step is the outcome of the task. Use the
-words your buttons and links show: someone who has never seen your site must be able to follow the
-steps on the live site without asking you.
-
-**Example:** Task 1: reserve a seat.
-1. On the home page, the user chooses "What's on" in the menu.
-2. The events list shows the coming events. The user opens "Meet the author".
-3. The event's page shows "12 seats left" and the reservation form.
-4. The user fills in a name and an e-mail address, and chooses **Reserve my seat**.
-5. The confirmation says: "Your seat is reserved. This is a practice project: use made-up details."
-
-</td></tr></table>
-
-**Task 1:** TODO: the name of your primary task
+**Task 1:** Reserve a padel court and optional rental equipment
 
 1. On the Home page (`/`), the user clicks **Courts** in the top menu (or clicks **Book a time slot** on the "Indoor Padel Courts" or "Outdoor Padel Courts" card).
 2. On the Courts page, the user selects a court and clicks **Book a time slot**.
 3. On the court's booking page, the user picks an available time slot, enters their name and e-mail address, optionally selects rental rackets or balls, and clicks the submit button.
 4. The confirmation message appears on screen, confirming that the court and equipment reservation has been saved.
 
-**Task 2:** TODO: the name of your second task
+**Task 2:** Check court rental prices, equipment options, and club bar information
 
 1. On the Home page (`/`), the user scrolls down to the "Court rental prices" card to check off-peak (€28/hour), peak (€36/hour), and racket rental (€4/racket) prices.
 2. Next, the user clicks **About** in the top navigation menu.
