@@ -141,7 +141,10 @@ export function BookingForm(props: BookingFormProps) {
     How many people <span className="font-normal text-ink-soft">(optional)</span>
   </Label>
   <Input id="groupSize" name="groupSize" type="number" inputMode="numeric" min={2} max={4} defaultValue={values.groupSize} className="scroll-mt-16" {...problem('groupSize')} />
-  {errors.groupSize && <FieldError id="groupSize-error">{errors.groupSize}</FieldError>}
+  <p className="text-sm text-ink-soft">
+  Enter between 2 and 4 players.
+</p>
+{errors.groupSize && <FieldError id="groupSize-error">{errors.groupSize}</FieldError>}
 </div>
         <div className="grid gap-2">
           <Label htmlFor="note">
