@@ -39,43 +39,45 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
+    /* Colour: Padel Court Ghent palette */
+  --color-ink: #0b2545;        /* deep court navy */
+  --color-ink-soft: #4a5d78;
   --color-canvas: #ffffff;
   --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
+  --color-link: #1d5fd1;
+  --color-focus: #1d5fd1;
   --color-blue-tint: #eaf0fd;
 
-  --color-mint: #33dfc8;
-  --color-mint-tint: #b5ebe4;
-  --color-mint-wash: #e4fbf8;
-  --color-purple: #705bfe;
-  --color-purple-tint: #ccc2ff;
-  --color-purple-wash: #f1eeff;
-  --color-coral: #ff6868;
-  --color-coral-tint: #ffb5b5;
-  --color-coral-wash: #fff0f0;
-  --color-yellow: #ffcf11;
-  --color-yellow-tint: #ffeeac;
-  --color-yellow-wash: #fff9df;
+      /* One accent colour: court blue */
+  --color-mint: #2e7de9;
+  --color-mint-tint: #b9d5fa;
+  --color-mint-wash: #eaf3fe;
+  /* All other accents use the same blue */
+  --color-purple: var(--color-mint);
+  --color-purple-tint: var(--color-mint-tint);
+  --color-purple-wash: var(--color-mint-wash);
+  --color-coral: var(--color-mint);
+  --color-coral-tint: var(--color-mint-tint);
+  --color-coral-wash: var(--color-mint-wash);
+  --color-yellow: var(--color-mint);
+  --color-yellow-tint: var(--color-mint-wash);
+  --color-yellow-wash: var(--color-mint-wash);
 
   /* The site's signature colour: offsets behind framed items, the marker on the current page. */
   --color-brand: var(--color-mint);
 
   /* States: a colour for marks, a light background for boxes. The text on them stays ink. */
-  --color-success: var(--color-mint);
-  --color-success-wash: var(--color-mint-wash);
-  --color-warning: var(--color-yellow);
-  --color-warning-wash: var(--color-yellow-wash);
-  --color-error: var(--color-coral);
-  --color-error-wash: var(--color-coral-wash);
+      --color-success: #33dfc8;
+  --color-success-wash: #e4fbf8;
+  --color-warning: #ffcf11;
+  --color-warning-wash: #fff9df;
+  --color-error: #ff6868;
+  --color-error-wash: #fff0f0;
   --color-info: var(--color-link);
   --color-info-wash: var(--color-blue-tint);
 
   /* Type: next/font (in layout.tsx) puts the font's real name in --font-hanken-grotesk. */
-  --font-heading: var(--font-hanken-grotesk), system-ui, sans-serif;
+  --font-heading: var(--font-hanken-grotesk), system-ui, sanys-serif;
   --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
   --font-sans: var(--font-body);
 
