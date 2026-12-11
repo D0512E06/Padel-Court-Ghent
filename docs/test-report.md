@@ -1,4 +1,5 @@
 # Test report
+Written by Sander
 
 What you learned by watching people use your site. It is read by whoever decides whether the site can
 go live, and later by whoever improves it.
@@ -35,13 +36,13 @@ library. Date of the test: 6 May 2026.
 
 </td></tr></table>
 
-- **Task:** TODO: the exact words you read to the person
-- **Who took part:** TODO: no name; say what they had seen of the site before
-- **Success:** TODO: what counts as success for the task
-- **Version of the site:** TODO:
-- **Device and browser:** TODO:
-- **Place:** TODO:
-- **Date of the test:** TODO: day, month and year
+- **Task:** Book an indoor padel court for four players at a time of your choice.
+- **Who took part:** A family member who had never seen the website before.
+- **Success:**  The participant successfully books a padel court without assistance and understands the pricing and booking confirmation.
+- **Version of the site:** The live site.
+- **Device and browser:** A laptop with Google Chrome.
+- **Place:** at home
+- **Date of the test:** 10 December 2026
 
 ## What we saw
 
@@ -59,8 +60,8 @@ would ask; we watched one person.
 
 | # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
 | --- | --- | --- | --- |
-| 1 | TODO: | TODO: | TODO: |
-
+| 1 | The participant successfully booked a court but was unsure how much she had to pay. | The difference between peak and off-peak hours was not clear, and the price was not displayed next to each booking slot. | We are not sure whether other users would experience the same difficulty. |
+| 2 | The participant found the booking confirmation incomplete and unclear. | The booking confirmation did not provide enough information about the reservation, such as the number of players. | We are not sure whether other users would need additional information in their booking confirmation. |
 ## What we changed, and the retest
 
 <table width="100%"><tr></tr><tr><td>
@@ -79,10 +80,17 @@ and a child without asking.
 
 </td></tr></table>
 
-- **Finding:** TODO: the number of the finding in the table above
-- **Fixed or not fixed:** TODO: with the reason
-- **What we changed:** TODO:
-- **Pull request:** TODO: its number after a #
+- **Finding:** 1
+- **Fixed or not fixed:** Fixed because users should know the price before making a reservation.
+- **What we changed:** We clarified the peak and off-peak hours on the homepage and displayed the applicable price next to each booking slot.
+- **Pull request:** #17
+
+- **Finding:** 2
+- **Fixed or not fixed:** Fixed because users should receive a clear overview of their reservation.
+- **What we changed:** We replaced the remaining clinic terminology on the booking confirmation page and added the number of players. We also clarified that a group can consist of two to four players.
+- **Pull request:** #17
+
+- **Retest:** After the improvements, on 11 december 2026, the booking task was performed again by the same person. The pricing information and booking confirmation were clearer, and the reservation was completed successfully.
 
 ## The release check
 
@@ -99,10 +107,9 @@ see, and we fixed it. Decision: release, with one follow-up: a test with a scree
 
 </td></tr></table>
 
-- **Device and browser:** TODO:
-- **What we found with the keyboard only, and at phone width:** TODO:
-- **Our decision:** TODO: release, release with a named follow-up, or hold
-
+- **Device and browser:** A laptop with Google Chrome and a mobile phone.
+- **What we found with the keyboard only, and at phone width:** The booking process worked using only the keyboard and was also usable on a mobile phone.
+- **Our decision:**  Release with a follow-up test using a screen reader.
 ## Not tested yet
 
 <table width="100%"><tr></tr><tr><td>
@@ -116,4 +123,5 @@ because of it. One or two rows are enough.
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| TODO: | TODO: |
+| Using the website with a screen reader. | Users with visual impairments may have difficulties understanding the booking form or selecting a time slot. |
+| Testing the website in other browsers, such as Safari and Firefox. | Some elements may be displayed differently or may not work as expected. |
