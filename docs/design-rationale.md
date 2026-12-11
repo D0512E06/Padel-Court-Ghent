@@ -1,9 +1,7 @@
 For teams; a learner working alone can delete this file.
 
 # Design rationale
-
-Why your site looks and behaves the way it does. It is read by whoever changes the design later, so
-they know what each choice protects.
+Written by: Jules
 
 **How to fill in this file**
 
@@ -19,135 +17,67 @@ Write under the title who wrote this document, by first name or GitHub username.
 
 ## Sketches
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Show your first sketches of the main pages, at phone width and at laptop width, and
-say in a few lines what you changed between them. Photos of paper sketches are fine.
-
-Upload each picture to the `docs/` folder on GitHub (**Add file**, then **Upload files**), and show
-it with a line such as `![Home page sketched at phone width](sketch-home-phone.jpg)`. Give the file
-a name without spaces, and write that name with the same capitals. Keep faces and names out of the
-photos.
-
-**Example:** In the first sketch the reservation form was on a page of its own. In the second it is
-on the event's page, under the seats left, so that the user sees both at once.
-
-</td></tr></table>
-
-- **Our sketches:** TODO: the lines that show your pictures, or links to them
-- **What we changed between them:** TODO:
+- **Our sketches:** We did not include the initial sketches in this document.
+- **What we changed between them:** The phone layout is more compact and displays content vertically. The laptop layout uses the available horizontal space to create a wider and more spacious design.
 
 ## Palette and type
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Define each colour once, as a custom property (a CSS variable) in
-`src/app/(site)/globals.css`, and write one row per colour. Then write one row per pair of text
-colour and background colour, with the contrast ratio you measured. Normal text needs at least 4.5:1,
-and large text at least 3:1. Add rows as you need them.
-
-**Example:** Text `#1d3557` on the page background `#f8f5ee`: 11.35:1, measured with WebAIM's
-Contrast Checker. We chose a warm background because the library's own posters use one.
-
-</td></tr></table>
-
 | Colour (its name and value) | What it is used for |
-| --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
+|---|---|
+| Dark navy – `#0b2545` | Main headings, text and borders |
+| White – `#ffffff` | Main background |
+| Court blue – `#2e7de9` | Accent colour and decorative elements |
+| Light blue – `#eaf0fd` | Secondary backgrounds and highlighted elements |
+| Link blue – `#1d5fd1` | Links and keyboard focus indicators |
+
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
+| `#0b2545` | `#ffffff` | 15.39:1 | WebAIM Contrast Checker |
+| `#4a5d78` | `#ffffff` | 6.71:1 | WebAIM Contrast Checker |
+| `#1d5fd1` | `#ffffff` | 5.82:1 | WebAIM Contrast Checker |
+| `#0b2545` | `#eaf0fd` | 13.47:1 | WebAIM Contrast Checker |
 
-- **Our fonts and sizes:** TODO:
-- **Why these colours and fonts fit our users:** TODO:
+
+- **Our fonts and sizes:** We use Hanken Grotesk for headings and body text. Body text has a standard size of approximately 17px. Headings use a bold font weight (850–900) and larger responsive font sizes.
+- **Why these colours and fonts fit our users:** We chose a blue colour palette because it creates a sporty, modern and professional appearance. Dark navy provides good readability, while blue accents highlight important elements. Hanken Grotesk makes the website look modern and keeps the text easy to read.
 
 ## Layout at phone and laptop width
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per main page: how it is laid out at each width. The starter's checks
-look at both widths.
-
-**Example:** On a phone, the events are one column of cards and the filters open from a button. On a
-laptop, the cards are three in a row and the filters stay visible on the left.
-
-</td></tr></table>
-
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Home | Content is arranged vertically to make navigation easy on smaller screens. | Content uses the available width with more spacious sections. |
+| Courts | Court information and cards are displayed vertically. | Court information and cards use a wider layout. |
+| About | Text and images are arranged in a single column. | Text and images use more horizontal space. |
+| Contact | Contact information is displayed vertically. | Contact information is arranged in a wider layout. |
+
 
 ## The principles we applied
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Name three to five design principles, each with the place on your site where it shows.
-Four principles to start from:
-- **Visibility of system status** (Nielsen's first heuristic): the site shows what is happening.
-- **Error prevention** (also one of Nielsen's ten heuristics): the design stops the most common
-  mistake before a user makes it.
-- **Fitts's Law:** a large target close to the finger or the pointer is easy to hit.
-- **Signifiers:** a button looks like a button, and colour is never the only signal.
-
-The course's module on user experience teaches more: visual perception, the other heuristics of
-Nielsen's ten, and UX patterns with their trade-offs.
-
-**Example:** Visibility of system status: each event says how many seats are left. It shows on the
-events list and on each event's page.
-
-</td></tr></table>
-
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Visibility of system status | We clearly display information about courts, prices and available booking options. | Courts and reservation pages |
+| Error prevention | Required fields help users complete the reservation correctly. | Reservation form |
+| Signifiers | Buttons and links have a clear visual appearance so users know how to interact with them. | Navigation and reservation pages |
+| Fitts's Law | Important buttons are easy to find and large enough to click or tap. | Navigation and booking buttons |
+
 
 ## Forms and feedback
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** For each form, write what the user sees in each of the seven states. Where a state
-cannot happen on a form, say so. Copy the two parts below for each further form. The states:
-- **Empty:** what is required and what is optional.
-- **Pending:** the request is on its way.
-- **Invalid:** an answer is missing or wrong.
-- **Full:** a rule refused the request, for example because the last seat was taken.
-- **Failed:** the request did not get through, or no answer came back.
-- **Repeated:** the same request was sent twice.
-- **Saved:** the confirmation, which says honestly what happened.
-
-**Example:** Full: the last seat was taken while the user was typing. The message says that the
-event is full, the event now shows "Full", and the name and e-mail address stay in the form.
-
-</td></tr></table>
-
-**Form:** TODO: the name of the form, and the page it is on
+**Form:** Court reservation form – Indoor and Outdoor Courts pages.
 
 | State | What the user sees |
 | --- | --- |
-| Empty | TODO: |
-| Pending | TODO: |
-| Invalid | TODO: |
-| Full | TODO: |
-| Failed | TODO: |
-| Repeated | TODO: |
-| Saved | TODO: |
+| Empty | The user sees the reservation form. Required fields must be completed, while optional fields can be left empty. |
+| Pending | The user sees that the reservation is being processed. |
+| Invalid | An error message appears when required information is missing or incorrect. |
+| Full | The user receives a message if the selected time slot is no longer available. |
+| Failed | An error message informs the user that the reservation could not be completed. |
+| Repeated | The system prevents the same reservation from being submitted twice. |
+| Saved | The user receives confirmation that the reservation was successfully submitted. |
+
 
 ## What makes it our own
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Say what differs from the starter beyond its colours: layout, fonts, images, words.
-For a choice you kept from the starter, say why it fits your users.
-
-**Example:** Every event card starts with its date in large type, because users look for a day
-first. We kept the starter's form layout, because most of our users reserve on a phone.
-
-</td></tr></table>
-
-- **What differs from the starter:** TODO: layout, fonts, images, words
-- **What we kept from the starter, and why it fits our users:** TODO:
+- **What differs from the starter:** We transformed the original starter website into a padel court rental website called Padel Court Ghent. We changed the content, colours and text to focus on indoor and outdoor padel courts, prices and reservations. We also adapted the layout to fit the needs of padel players.
+- **What we kept from the starter, and why it fits our users:** We kept the responsive design and clear navigation structure. These elements make the website easy to use on both phones and laptops. We also kept a simple and accessible layout so visitors can quickly find information and make reservations.
