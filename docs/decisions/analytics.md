@@ -52,7 +52,7 @@ opens an event's page.
 
 - **We chose:** Vercel Web Analytics.
 - **What we installed, and where its settings are:** We added NEXT_PUBLIC_ANALYTICS=vercel to the .env.production file and enabled Analytics in the Vercel dashboard.
-- **How we checked that it does what we expected:** On 14 December 2026, we opened the live website and checked the Network tab in Chrome DevTools. Both script.js and view returned status 200. This confirms that page view requests are working. A complete booking test still needs to be checked in the Analytics dashboard.
+- - **How we checked that it does what we expected:** On 14 December 2026, we tested Vercel Web Analytics on the live website using Chrome DevTools. Both script.js and view returned status 200. We completed a test court booking and received the Booking saved confirmation. During the booking process, four view requests returned status 200. Our Vercel project administrator confirmed that the page views appeared in the Analytics dashboard. The test was successful.
 - **Who took part in the decision:** Lars Schroyens and the Vercel project administrator.
 
 ## Why
