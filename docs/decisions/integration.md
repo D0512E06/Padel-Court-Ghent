@@ -137,3 +137,9 @@ enough.
 </td></tr></table>
 
 TODO: when to review it.
+
+# Integration decision
+
+- **Chosen integration:** OpenStreetMap embed on `/contact`.
+- **Why:** Players can immediately see where Padel Court Ghent (Watersportbaan, Zuiderlaan 14, 9000 Gent) is located without needing an API key, cookies, or a third-party tracking script. A plain link below the iframe ensures accessibility for visitors who cannot use the embedded frame.
+- **Privacy impact:** When a visitor opens `/contact`, their IP address is sent to `openstreetmap.org` to load the map tiles. No form data or personal reservation details are sent to OpenStreetMap. This is documented on the `/privacy` page.
