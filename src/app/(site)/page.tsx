@@ -11,22 +11,15 @@ import { SITE_NAME } from '@/content/campus-cycle'
 import { formatWhen, imageFrom } from '@/lib/format'
 import config from '@/payload.config'
 
-// Read the database on every visit, never once while the site is built: editors' changes then show
-// at once, and the build needs no database.
 export const dynamic = 'force-dynamic'
 
-// The home page's picture, from the media library. To use another one, upload it in /admin and put
-// its file name here.
-const HOME_IMAGE = 'workshop-tools'
+const HOME_IMAGE = 'oskar-hagberg'
 
 export default async function HomePage() {
   const payload = await getPayload({ config })
-  // One after the other, not all at once: simple to read, and quick enough for a page this small.
   const home = (await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, limit: 1 })).docs[0]
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: HOME_IMAGE } }, limit: 1 })).docs[0]
-  // Retrieve the available courts from the database.
-const clinics = (await payload.find({ collection: 'clinics', sort: 'name', depth: 0, limit: 100 })).docs
-  // The facts several pages share, such as the pricing rule (src/globals/SiteFacts.ts).
+  const clinics = (await payload.find({ collection: 'clinics', sort: 'name', depth: 0, limit: 100 })).docs
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
   return (
@@ -44,77 +37,84 @@ const clinics = (await payload.find({ collection: 'clinics', sort: 'name', depth
 
       <section aria-labelledby="clinic" className="grid gap-block">
         <div className="grid gap-4">
-  <h2 id="clinic" className="text-2xl">Our courts</h2>
-  <p>Choose your preferred court and book a time slot.</p>
+          <h2 id="clinic" className="text-2xl">Our courts</h2>
+          <p>Choose your preferred court and book a time slot.</p>
 
-  {clinics.length > 0 ? (
-    <div className="grid gap-6 sm:grid-cols-2">
-      {clinics.map((clinic) => (
-        <div key={clinic.id} className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
-          <Badge tone="coral">Practise here</Badge>
-          <h3 className="text-xl font-semibold">{clinic.name}</h3>
-          <p className="font-semibold">{formatWhen(clinic)}</p>
-          <p>{clinic.summary}</p>
-          <ButtonLink href={`/courts/${clinic.slug}`} className="w-fit">
-            Book a time slot
-          </ButtonLink>
-        </div>
-      ))}
-    </div>
-  ) : (
-    <>
-      <p className="font-semibold">Court bookings open soon - check back shortly</p>
-      <p>When they open, you can book 60 or 90 minutes here for your group.</p>
-    </>
-  )}
-</div>
-       {facts.pricingRule && (
-  <Notice>
-    <div className="grid gap-4">
-      <h2 className="text-2xl">Court rental prices</h2>
-
-      <div className="grid gap-4 sm:grid-cols-3">
-        {facts.pricingRule.split('\n').filter(line => line.split('|').length === 3).map((line, index) => {
-          const [price, name] = line.split('|').map(part => part.trim())
-          return (
-            <div key={index} className="grid gap-1">
-              <div className="flex items-baseline gap-2">
-  <p className="text-3xl font-bold">{price}</p>
-  <span className="text-sm">
-    {name === 'Racket rental' ? '/ racket' : '/ hour'}
-  </span>
-</div>
-
-<p className="font-semibold">{name}</p>
-
-{name === 'Off-peak' && (
-  <>
-    <p className="text-sm">Monday – Friday</p>
-    <p className="text-sm">Before 17:00</p>
-  </>
-)}
-
-{name === 'Peak' && (
-  <>
-    <p className="text-sm">Monday – Friday from 17:00</p>
-    <p className="text-sm">Weekends: all day</p>
-  </>
-)}
-
-{name === 'Racket rental' && (
-  <p className="text-sm">Per session</p>
-)}
+          {clinics.length > 0 ? (
+            <div className="grid gap-6 sm:grid-cols-2">
+              {clinics.map((clinic) => (
+                <div
+                  key={clinic.id}
+                  className="framed grid content-start gap-4 p-6 offset-coral transition-transform duration-200 hover:-translate-y-1 sm:p-8"
+                >
+                  <Badge tone="coral">
+                    {clinic.name.toLowerCase().includes('indoor') ? 'Indoor' : 'Outdoor'}
+                  </Badge>
+                  <h3 className="text-xl font-semibold">{clinic.name}</h3>
+                  <p className="font-semibold">{formatWhen(clinic)}</p>
+                  <p>{clinic.summary}</p>
+                  <ButtonLink href={`/courts/${clinic.slug}`} className="w-fit">
+                    Book a time slot
+                  </ButtonLink>
+                </div>
+              ))}
             </div>
-          )
-        })}
-      </div>
+          ) : (
+            <>
+              <p className="font-semibold">Court bookings open soon - check back shortly</p>
+              <p>When they open, you can book 60 or 90 minutes here for your group.</p>
+            </>
+          )}
+        </div>
 
-      {facts.pricingRule.split('\n').filter(line => line.split('|').length !== 3).map((line, index) => (
-        <p key={index}>{line}</p>
-      ))}
-    </div>
-  </Notice>
-)}
+        {facts.pricingRule && (
+          <Notice>
+            <div className="grid gap-4">
+              <h2 className="text-2xl">Court rental prices</h2>
+
+              <div className="grid gap-4 sm:grid-cols-3">
+                {facts.pricingRule
+                  .split('\n')
+                  .filter((line) => line.split('|').length === 3)
+                  .map((line, index) => {
+                    const [price, name] = line.split('|').map((part) => part.trim())
+                    return (
+                      <div
+                        key={index}
+                        className="grid gap-1 rounded-lg border border-line bg-canvas/60 p-5"
+                      >
+                        <div className="flex items-baseline gap-2">
+                          <p className="text-3xl font-black text-lime-400">{price}</p>
+                          <span className="text-sm text-neutral-400">
+                            {name === 'Racket rental' ? '/ racket' : '/ hour'}
+                          </span>
+                        </div>
+
+                        <p className="font-semibold text-white">{name}</p>
+
+                        {name === 'Off-peak' && (
+                          <p className="text-sm text-neutral-400">Mon – Fri, before 17:00</p>
+                        )}
+                        {name === 'Peak' && (
+                          <p className="text-sm text-neutral-400">Mon – Fri from 17:00 &amp; weekends</p>
+                        )}
+                        {name === 'Racket rental' && (
+                          <p className="text-sm text-neutral-400">Per session</p>
+                        )}
+                      </div>
+                    )
+                  })}
+              </div>
+
+              {facts.pricingRule
+                .split('\n')
+                .filter((line) => line.split('|').length !== 3)
+                .map((line, index) => (
+                  <p key={index}>{line}</p>
+                ))}
+            </div>
+          </Notice>
+        )}
       </section>
     </div>
   )

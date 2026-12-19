@@ -39,45 +39,44 @@
 @import 'tailwindcss';
 
 @theme {
-    /* Colour: Padel Court Ghent palette */
-  --color-ink: #0b2545;        /* deep court navy */
-  --color-ink-soft: #4a5d78;
-  --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #1d5fd1;
-  --color-focus: #1d5fd1;
-  --color-blue-tint: #eaf0fd;
+  /* Colour: Echt Zwart + Neon Lime Green */
+  --color-ink: #ffffff;          /* spierwitte hoofdtekst */
+  --color-ink-soft: #a3a3a3;     /* strak neutraal grijs voor subtekst */
+  --color-canvas: #09090b;       /* diepzwart voor de hele pagina en header */
+  --color-line: #27272a;         /* neutraal donkergrijs voor randen */
+  --color-link: #a3e635;         /* fel lime green voor links */
+  --color-focus: #a3e635;        /* lime green focus-ring */
+  --color-blue-tint: #18181b;    /* neutraal antraciet (geen blauw meer!) */
 
-      /* One accent colour: court blue */
-  --color-mint: #2e7de9;
-  --color-mint-tint: #b9d5fa;
-  --color-mint-wash: #eaf3fe;
-  /* All other accents use the same blue */
-  --color-purple: var(--color-mint);
-  --color-purple-tint: var(--color-mint-tint);
-  --color-purple-wash: var(--color-mint-wash);
-  --color-coral: var(--color-mint);
-  --color-coral-tint: var(--color-mint-tint);
-  --color-coral-wash: var(--color-mint-wash);
-  --color-yellow: var(--color-mint);
-  --color-yellow-tint: var(--color-mint-wash);
-  --color-yellow-wash: var(--color-mint-wash);
+  /* Eén accentkleur: Fel Lime Green; achtergrond-vlakken blijven puur donkergrijs/zwart */
+  --color-mint: #a3e635;
+  --color-mint-tint: #27272a;
+  --color-mint-wash: #141414;    /* hero-blok is nu strak zwart/antraciet i.p.v. donkergroen */
+  --color-purple: #a3e635;
+  --color-purple-tint: #27272a;
+  --color-purple-wash: #141414;
+  --color-coral: #a3e635;
+  --color-coral-tint: #27272a;
+  --color-coral-wash: #141414;
+  --color-yellow: #a3e635;
+  --color-yellow-tint: #27272a;
+  --color-yellow-wash: #141414;
 
-  /* The site's signature colour: offsets behind framed items, the marker on the current page. */
-  --color-brand: var(--color-mint);
+  /* Signature kleur: fel lime green */
+  --color-brand: #a3e635;
 
-  /* States: a colour for marks, a light background for boxes. The text on them stays ink. */
-      --color-success: #33dfc8;
-  --color-success-wash: #e4fbf8;
-  --color-warning: #ffcf11;
-  --color-warning-wash: #fff9df;
-  --color-error: #ff6868;
-  --color-error-wash: #fff0f0;
-  --color-info: var(--color-link);
-  --color-info-wash: var(--color-blue-tint);
+  /* States */
+  --color-success: #a3e635;
+  --color-success-wash: #141414;
+  --color-warning: #facc15;
+  --color-warning-wash: #18181b;
+  --color-error: #ef4444;
+  --color-error-wash: #1c1010;
+  --color-info: #a3e635;
+  --color-info-wash: #18181b;
 
-  /* Type: next/font (in layout.tsx) puts the font's real name in --font-hanken-grotesk. */
-  --font-heading: var(--font-hanken-grotesk), system-ui, sanys-serif;
+  /* Type */
+  --font-heading: var(--font-hanken-grotesk), system-ui, sans-serif;
   --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
   --font-sans: var(--font-body);
 
@@ -106,21 +105,17 @@
   --spacing-gutter: clamp(1rem, 4vw, 3rem);
 
   /* Shape */
-  --radius-control: 0.625rem;
+  --radius-control: 0.5rem;
   --radius-frame: 0.875rem;
-  --radius-panel: 1.5rem;
+  --radius-panel: 1.25rem;
   --frame-width: 2px;
-  --offset-size: 6px;
+  --offset-size: 5px;
 
   /* Focus */
   --focus-width: 3px;
   --focus-offset: 3px;
 }
 
-/*
- * shadcn/ui's own colour names, pointing at the tokens above. The parts in src/components/ui use our
- * names directly; this block makes any part you add later with `npx shadcn add` match the site too.
- */
 @theme inline {
   --color-background: var(--color-canvas);
   --color-foreground: var(--color-ink);
@@ -128,8 +123,8 @@
   --color-card-foreground: var(--color-ink);
   --color-popover: var(--color-canvas);
   --color-popover-foreground: var(--color-ink);
-  --color-primary: var(--color-ink);
-  --color-primary-foreground: var(--color-canvas);
+  --color-primary: var(--color-mint);
+  --color-primary-foreground: #052e16;
   --color-secondary: var(--color-blue-tint);
   --color-secondary-foreground: var(--color-ink);
   --color-muted: var(--color-blue-tint);
@@ -142,15 +137,13 @@
   --color-ring: var(--color-focus);
 }
 
-/* A framed item: a thin navy frame, rounded corners and a solid offset (offset-mint, offset-purple...). */
 @utility framed {
-  border: var(--frame-width) solid var(--color-ink);
+  border: var(--frame-width) solid var(--color-line);
   border-radius: var(--radius-frame);
   background-color: var(--color-canvas);
   box-shadow: var(--offset-size) var(--offset-size) 0 0 var(--offset-color, var(--color-brand));
 }
 
-/* The colour of a framed item's offset: offset-mint, offset-purple, offset-coral, offset-yellow... */
 @utility offset-* {
   --offset-color: --value(--color-*);
 }
@@ -166,6 +159,8 @@
   body {
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
+    background-color: var(--color-canvas);
+    min-height: 100vh;
   }
 
   h1,
@@ -174,7 +169,7 @@
   h4 {
     font-family: var(--font-heading);
     font-weight: 850;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
@@ -182,7 +177,6 @@
     font-weight: 900;
   }
 
-  /* Links are blue AND underlined: colour alone is not enough for everyone to spot a link. */
   a {
     color: var(--color-link);
     text-decoration-line: underline;
@@ -194,18 +188,16 @@
     text-decoration-thickness: 2px;
   }
 
-  /* The focus ring: on every link, button and field, whenever the keyboard is on it. Never removed. */
   :focus-visible {
     outline: var(--focus-width) solid var(--color-focus);
     outline-offset: var(--focus-offset);
   }
 
   ::selection {
-    background-color: var(--color-mint-tint);
-    color: var(--color-ink);
+    background-color: var(--color-mint);
+    color: #052e16;
   }
 
-  /* Someone who asked their computer for less movement gets none. */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -216,10 +208,6 @@
   }
 }
 
-/*
- * Text that comes from an editor's rich-text field (the about, contact and privacy pages): plain HTML
- * without classes, so it is styled here, once.
- */
 @utility rich-text {
   & > * + * {
     margin-top: 1rem;
