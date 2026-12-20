@@ -53,13 +53,13 @@ const config = buildConfig({
   collections: [Users, Media, Pages, Clinics, TimeSlots,Bookings,Equipment, Throttle, Members],
   globals: [SiteFacts],
   plugins: [vercelBlobStorage({
-    enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
-    collections: { media: true },
-    token: process.env.BLOB_READ_WRITE_TOKEN,
-    alwaysInsertFields: true,
-    // The plugin's default accepts any signed-in user; members must not gain upload permission.
-    clientUploads: { access: isEditor },
-  })],
+  enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+  collections: { media: true },
+  token: process.env.BLOB_READ_WRITE_TOKEN,
+  alwaysInsertFields: true,
+  clientUploads: false,
+})],
+
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   // Runs once whenever the website starts - `next dev` and the running production site. The migration
