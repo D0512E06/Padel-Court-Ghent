@@ -8,7 +8,14 @@ import { getPayload } from 'payload'
 import { PlainPage } from '@/components/site/PlainPage'
 import { findPage, pageMetadata } from '@/lib/pages'
 import config from '@/payload.config'
-
+// The team shown on the contact page. Names and numbers are made up.
+const STAFF = [
+  { name: 'Daan Erkelens', role: 'Club manager', phone: '+32 4 000 00 01' },
+  { name: 'Maaike Boumans', role: 'Front desk and bookings', phone: '+32 4 000 00 02' },
+  { name: 'Lars Schroyens', role: 'Padel coach', phone: '+32 4 000 00 03' },
+  { name: 'Sander Arryn', role: 'Court maintenance', phone: '+32 4 000 00 04' },
+  { name: 'Wout Heylen', role: 'Lounge and bar', phone: '+32 4 000 00 05' },
+]
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -49,7 +56,20 @@ export default async function ContactPage() {
       <p>
         <a href="https://www.openstreetmap.org/?mlat=51.0468&mlon=3.6915#map=16/51.0468/3.6915">Open the map on its own page</a>
       </p>
-
+      <section aria-labelledby="staff-heading" className="mt-3 grid gap-4 sm:mt-2">
+        <h2 id="staff-heading" className="text-lg font-bold [font-family:inherit]">
+          Our team
+        </h2>
+        <ul className="grid max-w-(--container-reading) gap-4 text-lg">
+          {STAFF.map((person) => (
+            <li key={person.name} className="grid gap-1 border-b border-line pb-4">
+              <span className="font-bold">{person.name}</span>
+              <span>{person.role}</span>
+              <span>Phone: {person.phone}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
     </PlainPage>
   )
 }
