@@ -1,5 +1,5 @@
-// The home page. It shows what a user comes to do: book the repair clinic. Everything on it comes from
-// the records editors keep in /admin (the home page's title and intro, the clinic, and the pricing rule
+// The home page. It shows what a user comes to do: book a court. Everything on it comes from
+// the records editors keep in /admin (the home page's title and intro, the clinics/courts, and the pricing rule
 // in the Site facts global), never from a copy typed here, so a fact changed in /admin is right on
 // every page at once.
 import { getPayload } from 'payload'
@@ -8,7 +8,7 @@ import { Hero } from '@/components/site/Hero'
 import { Notice } from '@/components/site/Notice'
 import { Badge } from '@/components/ui/badge'
 import { SITE_NAME } from '@/content/campus-cycle'
-import { formatWhen, imageFrom } from '@/lib/format'
+import { imageFrom } from '@/lib/format'
 import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
@@ -38,26 +38,35 @@ export default async function HomePage() {
       <section aria-labelledby="clinic" className="grid gap-block">
         <div className="grid gap-4">
           <h2 id="clinic" className="text-2xl">Our courts</h2>
-          <p>Choose your preferred court and book a time slot.</p>
+          <p>Choose between our indoor and outdoor courts and book your time slot.</p>
 
           {clinics.length > 0 ? (
             <div className="grid gap-6 sm:grid-cols-2">
-              {clinics.map((clinic) => (
-                <div
-                  key={clinic.id}
-                  className="framed grid content-start gap-4 p-6 offset-coral transition-transform duration-200 hover:-translate-y-1 sm:p-8"
-                >
-                  <Badge tone="coral">
-                    {clinic.name.toLowerCase().includes('indoor') ? 'Indoor' : 'Outdoor'}
-                  </Badge>
-                  <h3 className="text-xl font-semibold">{clinic.name}</h3>
-                  <p className="font-semibold">{formatWhen(clinic)}</p>
-                  <p>{clinic.summary}</p>
-                  <ButtonLink href={`/courts/${clinic.slug}`} className="w-fit">
-                    Book a time slot
-                  </ButtonLink>
-                </div>
-              ))}
+              {clinics.map((clinic) => {
+                const isIndoor = clinic.name.toLowerCase().includes('indoor')
+                return (
+                  <div
+                    key={clinic.id}
+                    className="framed grid content-start gap-4 p-6 offset-coral transition-transform duration-200 hover:-translate-y-1 sm:p-8"
+                  >
+                    <Badge tone="coral">
+                      {isIndoor ? 'Indoor' : 'Outdoor'}
+                    </Badge>
+                    <h3 className="text-xl font-semibold">{clinic.name}</h3>
+                    <p className="text-sm text-neutral-300">
+                      {isIndoor
+                        ? 'Play all year round, sheltered from the weather, with professional LED lighting.'
+                        : 'Enjoy open-air padel matches on our modern outdoor courts in Ghent.'}
+                    </p>
+                    <p className="font-semibold text-sm">
+                      Mon – Fri: 08:00 – 23:00 · Sat – Sun: 09:00 – 22:00
+                    </p>
+                    <ButtonLink href={`/courts/${clinic.slug}`} className="w-fit">
+                      {isIndoor ? 'View indoor courts' : 'View outdoor courts'}
+                    </ButtonLink>
+                  </div>
+                )
+              })}
             </div>
           ) : (
             <>
@@ -119,3 +128,4 @@ export default async function HomePage() {
     </div>
   )
 }
+
