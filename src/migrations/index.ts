@@ -9,6 +9,7 @@ import * as migration_20261209_110422_court_capacity from './20261209_110422_cou
 import * as migration_20261209_121005_equipment from './20261209_121005_equipment';
 import * as migration_20261209_145754_room_equipment from './20261209_145754_room_equipment';
 import * as migration_20261209_193250_group_size from './20261209_193250_group_size';
+import * as migration_20261222_202823_reviews from './20261222_202823_reviews';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20261209_193250_group_size.up,
     down: migration_20261209_193250_group_size.down,
-    name: '20261209_193250_group_size'
+    name: '20261209_193250_group_size',
+  },
+  {
+    up: migration_20261222_202823_reviews.up,
+    down: migration_20261222_202823_reviews.down,
+    name: '20261222_202823_reviews'
   },
 ];

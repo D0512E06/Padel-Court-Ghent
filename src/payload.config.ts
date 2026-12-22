@@ -15,6 +15,7 @@ import { Bookings } from './collections/Bookings'
 import { Equipment } from './collections/Equipment'
 import { Throttle } from './collections/Throttle'
 import { Members } from './collections/Members'
+import { Reviews } from './collections/Reviews'
 import { SiteFacts } from './globals/SiteFacts'
 import { restrictLinkedDeletion } from './lib/modelSchema'
 import { createFirstAdmin } from './lib/firstAdmin'
@@ -50,7 +51,7 @@ const config = buildConfig({
     },
   },
   // Members: the optional members' area, off unless MEMBERS_AREA=on (src/lib/membersArea.ts).
-  collections: [Users, Media, Pages, Clinics, TimeSlots,Bookings,Equipment, Throttle, Members],
+  collections: [Users, Media, Pages, Clinics, TimeSlots,Bookings,Equipment, Throttle, Members, Reviews],
   globals: [SiteFacts],
   plugins: [vercelBlobStorage({
   enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
