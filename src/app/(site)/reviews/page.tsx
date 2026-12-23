@@ -29,10 +29,12 @@ export default async function ReviewsPage() {
 
   return (
     <div className="grid gap-block pt-6 sm:pt-10">
-      <PageTitle
-        title="Reviews"
-        lead="Read what other players think about our courts and leave your own review."
-      />
+      <div className="grid gap-2">
+        <PageTitle title="Reviews" />
+        <p className="px-6 text-lg text-ink-soft sm:px-10 lg:px-14">
+          Read what other players think about our courts and leave your own review.
+        </p>
+      </div>
 
       <section
         aria-labelledby="reviews-heading"
