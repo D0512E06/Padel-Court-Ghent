@@ -8,6 +8,7 @@ import { getPayload } from 'payload'
 import { PlainPage } from '@/components/site/PlainPage'
 import { findPage, pageMetadata } from '@/lib/pages'
 import config from '@/payload.config'
+
 // The team shown on the contact page. Names and numbers are made up.
 const STAFF = [
   { name: 'Daan Erkelens', role: 'Club manager', phone: '+32 4 000 00 01' },
@@ -15,7 +16,9 @@ const STAFF = [
   { name: 'Lars Schroyens', role: 'Padel coach', phone: '+32 4 000 00 03' },
   { name: 'Sander Arryn', role: 'Court maintenance', phone: '+32 4 000 00 04' },
   { name: 'Wout Heylen', role: 'Lounge and bar', phone: '+32 4 000 00 05' },
+  { name: 'Jules Everaert', role: 'Events and tournaments', phone: '+32 4 000 00 06' },
 ]
+
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -45,7 +48,8 @@ export default async function ContactPage() {
           <dd className="min-w-0 [overflow-wrap:anywhere]">{facts.place}</dd>
         </dl>
       )}
-            {/* The map: OpenStreetMap's own embed, from openstreetmap.org (Share, then HTML). The title says
+
+      {/* The map: OpenStreetMap's own embed, from openstreetmap.org (Share, then HTML). The title says
           what the frame shows; the link below opens the same map for people who cannot use the frame. */}
       <iframe
         title="Map: where to find us"
@@ -54,18 +58,24 @@ export default async function ContactPage() {
         className="h-80 w-full max-w-(--container-reading) rounded-frame border border-line"
       />
       <p>
-        <a href="https://www.openstreetmap.org/?mlat=51.0468&mlon=3.6915#map=16/51.0468/3.6915">Open the map on its own page</a>
+        <a href="https://www.openstreetmap.org/?mlat=51.0468&mlon=3.6915#map=16/51.0468/3.6915">
+          Open the map on its own page
+        </a>
       </p>
-      <section aria-labelledby="staff-heading" className="mt-3 grid gap-4 sm:mt-2">
-        <h2 id="staff-heading" className="text-lg font-bold [font-family:inherit]">
+
+      <section aria-labelledby="staff-heading" className="mt-4 grid gap-4">
+        <h2 id="staff-heading" className="font-heading text-2xl font-extrabold">
           Our team
         </h2>
-        <ul className="grid max-w-(--container-reading) gap-4 text-lg">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {STAFF.map((person) => (
-            <li key={person.name} className="grid gap-1 border-b border-line pb-4">
+            <li
+              key={person.name}
+              className="grid content-start gap-1 rounded-lg border border-line bg-canvas/60 p-5"
+            >
               <span className="font-bold">{person.name}</span>
-              <span>{person.role}</span>
-              <span>Phone: {person.phone}</span>
+              <span className="text-sm text-ink-soft">{person.role}</span>
+              <span className="text-sm">Phone: {person.phone}</span>
             </li>
           ))}
         </ul>
