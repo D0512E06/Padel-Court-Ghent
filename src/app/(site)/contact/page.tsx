@@ -63,7 +63,7 @@ export default async function ContactPage() {
         </a>
       </p>
 
-      <section aria-labelledby="staff-heading" className="mt-4 grid gap-4">
+            <section aria-labelledby="staff-heading" className="mt-4 grid gap-4">
         <h2 id="staff-heading" className="font-heading text-2xl font-extrabold">
           Our team
         </h2>
@@ -71,15 +71,16 @@ export default async function ContactPage() {
           {STAFF.map((person) => (
             <li
               key={person.name}
-              className="grid content-start gap-1 rounded-lg border border-line bg-canvas/60 p-5"
+              className="grid content-start gap-1.5 rounded-xl border-2 border-line bg-white/5 p-5 transition-colors hover:border-mint"
             >
-              <span className="font-bold">{person.name}</span>
-              <span className="text-sm text-ink-soft">{person.role}</span>
-              <span className="text-sm">Phone: {person.phone}</span>
+              <span className="text-lg font-extrabold">{person.name}</span>
+              <span className="text-sm font-bold text-mint">{person.role}</span>
+              <span className="mt-1 text-sm text-ink-soft">Phone: {person.phone}</span>
             </li>
           ))}
         </ul>
       </section>
+
     </PlainPage>
   )
 }
