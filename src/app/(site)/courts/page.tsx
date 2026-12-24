@@ -1,8 +1,8 @@
-
 // The courts, /courts, with a filter in the address: /courts?equipment=rackets lists only the courts
 // that have that equipment. The filter is a plain form that sends with GET, so it works without
 // JavaScript, the Back button returns to it, and a filtered list can be bookmarked or shared.
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
 import { FramedCard } from '@/components/site/FramedCard'
@@ -43,15 +43,27 @@ export default async function CourtsPage({ searchParams }: Props = {}) {
       limit: 100,
     })
   ).docs
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: COURTS_IMAGE } }, limit: 1 })).docs[0]
+  const picture = (
+    await payload.find({ collection: 'media', where: { filename: { contains: COURTS_IMAGE } }, limit: 1 })
+  ).docs[0]
 
   return (
-    <div className="grid gap-block pb-6">
-      <PageTitle title="Courts" intro="Reserve a padel court for your next match. Book a time slot first, so your court is ready for you." image={imageFrom(picture)} />
+    <div className="grid gap-block pb-10">
+      <PageTitle
+        title="Courts"
+        intro="Reserve a padel court for your next match. Book a time slot first, so your court is ready for you."
+        image={imageFrom(picture)}
+      />
 
-      <form method="get" className="flex flex-wrap items-end gap-3">
+      {/* Styled Equipment filter bar: keeps GET behavior for no-JS, bookmarks, and tests */}
+      <form
+        method="get"
+        className="flex flex-wrap items-end gap-4 rounded-xl border-2 border-line bg-white/5 p-5"
+      >
         <div className="grid gap-2">
-          <Label htmlFor="equipment">Equipment</Label>
+          <Label htmlFor="equipment" className="font-bold text-mint">
+            Filter by equipment
+          </Label>
           <NativeSelect id="equipment" name="equipment" defaultValue={chosen?.slug ?? ''}>
             <NativeSelectOption value="">Any equipment</NativeSelectOption>
             {choices.map((item) => (
@@ -62,11 +74,20 @@ export default async function CourtsPage({ searchParams }: Props = {}) {
           </NativeSelect>
         </div>
         <Button type="submit">Show courts</Button>
+        {chosen && (
+          <Link
+            href="/courts"
+            className="pb-2 text-sm font-semibold underline underline-offset-4 hover:text-mint"
+          >
+            Reset filter
+          </Link>
+        )}
       </form>
 
       {/* role="status": a screen reader reads out how many courts the filter left. */}
-      <p role="status" className="font-semibold">
-        {chosen ? `Courts with ${chosen.name}: ${courts.length}` : `All courts: ${courts.length}`}
+      <p role="status" className="text-lg font-semibold">
+        {chosen ? `Courts with ${chosen.name}: ` : 'All courts: '}
+        <span className="text-mint">{courts.length}</span>
       </p>
 
       {courts.length === 0 && !chosen ? (
@@ -77,21 +98,37 @@ export default async function CourtsPage({ searchParams }: Props = {}) {
       ) : courts.length === 0 ? (
         <Notice tone="warning" label="No court" className="max-w-3xl">
           <p>No court matches this filter.</p>
-          <ButtonLink href="/courts" variant="secondary" className="mt-2 w-fit">Show all courts</ButtonLink>
+          <ButtonLink href="/courts" variant="secondary" className="mt-2 w-fit">
+            Show all courts
+          </ButtonLink>
         </Notice>
       ) : (
-        <ul className="grid max-w-3xl gap-block">
-          {courts.map((court) => (
-            <li key={court.id} className="grid">
-              <FramedCard title={court.name} href={`/courts/${court.slug}`} accent="coral" headingLevel="h2">
-                <p className="font-semibold">{formatWhen(court)}</p>
-                <p>{court.summary}</p>
-                <ButtonLink href={`/courts/${court.slug}`} className="w-fit">Book a time slot</ButtonLink>
-              </FramedCard>
-            </li>
-          ))}
+        <ul className="grid gap-6 md:grid-cols-2">
+          {courts.map((court) => {
+            const isIndoor = court.name.toLowerCase().includes('indoor')
+            const isOutdoor = court.name.toLowerCase().includes('outdoor')
+            const badge = isIndoor ? 'Indoor' : isOutdoor ? 'Outdoor' : null
+
+            return (
+              <li key={court.id} className="grid">
+                <FramedCard title={court.name} href={`/courts/${court.slug}`} accent="coral" headingLevel="h2">
+                  {badge && (
+                    <span className="w-fit rounded-full border border-mint/60 bg-mint/10 px-3 py-0.5 text-xs font-bold uppercase tracking-wide text-mint">
+                      {badge}
+                    </span>
+                  )}
+                  <p className="font-semibold text-mint">{formatWhen(court)}</p>
+                  {court.summary && court.summary !== 'T04-2YLQ' && <p>{court.summary}</p>}
+                  <ButtonLink href={`/courts/${court.slug}`} className="mt-auto w-fit">
+                    Book a time slot
+                  </ButtonLink>
+                </FramedCard>
+              </li>
+            )
+          })}
         </ul>
       )}
     </div>
   )
 }
+
