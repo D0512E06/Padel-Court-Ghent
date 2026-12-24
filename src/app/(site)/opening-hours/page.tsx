@@ -1,7 +1,7 @@
 // The Opening hours page (/opening-hours).
 // This folder wins over [slug], giving the opening hours a clearer layout.
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { ButtonLink } from '@/components/site/ButtonLink'
 import { PageTitle } from '@/components/site/PageTitle'
 
 export const metadata: Metadata = {
@@ -17,16 +17,14 @@ const HOURS = [
 export default function OpeningHoursPage() {
   return (
     <div className="grid gap-block pt-6 sm:pt-10">
-      <div className="grid gap-2">
-        <PageTitle title="Opening hours" />
-        <p className="px-6 text-lg text-ink-soft sm:px-10 lg:px-14">
-          Find out when our padel courts are open.
-        </p>
-      </div>
+      <PageTitle
+        title="Opening hours"
+        intro="Find out when our padel courts are open."
+      />
 
       <section
         aria-labelledby="hours-heading"
-        className="grid gap-6 px-6 pb-10 sm:px-10 lg:px-14"
+        className="grid gap-6 pb-10"
       >
         <h2 id="hours-heading" className="sr-only">
           Weekly schedule
@@ -50,12 +48,9 @@ export default function OpeningHoursPage() {
             guarantee availability.
           </p>
           <div>
-            <Link
-              href="/courts"
-              className="inline-block rounded-lg bg-mint px-5 py-2.5 font-bold text-black transition-opacity hover:opacity-90"
-            >
+            <ButtonLink href="/courts" className="w-fit">
               View our courts
-            </Link>
+            </ButtonLink>
           </div>
         </div>
       </section>

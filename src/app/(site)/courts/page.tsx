@@ -11,7 +11,7 @@ import { PageTitle } from '@/components/site/PageTitle'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
-import { formatWhen, imageFrom } from '@/lib/format'
+import { imageFrom } from '@/lib/format'
 import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
@@ -58,30 +58,36 @@ export default async function CourtsPage({ searchParams }: Props = {}) {
       {/* Styled Equipment filter bar: keeps GET behavior for no-JS, bookmarks, and tests */}
       <form
         method="get"
-        className="flex flex-wrap items-end gap-4 rounded-xl border-2 border-line bg-white/5 p-5"
+        className="flex flex-wrap items-end justify-between gap-4 rounded-xl border-2 border-line bg-white/5 p-5"
       >
-        <div className="grid gap-2">
-          <Label htmlFor="equipment" className="font-bold text-mint">
-            Filter by equipment
+        <div className="grid gap-1">
+          <Label htmlFor="equipment" className="text-base font-bold text-mint">
+            Need equipment for your match?
           </Label>
+          <p className="text-sm text-ink-soft">
+            Select gear to see which courts offer it on site.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-end gap-3">
           <NativeSelect id="equipment" name="equipment" defaultValue={chosen?.slug ?? ''}>
-            <NativeSelectOption value="">Any equipment</NativeSelectOption>
+            <NativeSelectOption value="">All equipment</NativeSelectOption>
             {choices.map((item) => (
               <NativeSelectOption key={item.id} value={item.slug}>
                 {item.name}
               </NativeSelectOption>
             ))}
           </NativeSelect>
+          <Button type="submit">Show courts</Button>
+          {chosen && (
+            <Link
+              href="/courts"
+              className="pb-2 text-sm font-semibold underline underline-offset-4 hover:text-mint"
+            >
+              Reset
+            </Link>
+          )}
         </div>
-        <Button type="submit">Show courts</Button>
-        {chosen && (
-          <Link
-            href="/courts"
-            className="pb-2 text-sm font-semibold underline underline-offset-4 hover:text-mint"
-          >
-            Reset filter
-          </Link>
-        )}
       </form>
 
       {/* role="status": a screen reader reads out how many courts the filter left. */}
@@ -108,6 +114,13 @@ export default async function CourtsPage({ searchParams }: Props = {}) {
             const isIndoor = court.name.toLowerCase().includes('indoor')
             const isOutdoor = court.name.toLowerCase().includes('outdoor')
             const badge = isIndoor ? 'Indoor' : isOutdoor ? 'Outdoor' : null
+            const defaultDescription = isIndoor
+              ? 'Play year-round in any weather on our panoramic indoor courts.'
+              : isOutdoor
+                ? 'Enjoy fresh air and natural light on our modern outdoor courts.'
+                : null
+            const description =
+              court.summary && court.summary !== 'T04-2YLQ' ? court.summary : defaultDescription
 
             return (
               <li key={court.id} className="grid">
@@ -117,8 +130,7 @@ export default async function CourtsPage({ searchParams }: Props = {}) {
                       {badge}
                     </span>
                   )}
-                  <p className="font-semibold text-mint">{formatWhen(court)}</p>
-                  {court.summary && court.summary !== 'T04-2YLQ' && <p>{court.summary}</p>}
+                  {description && <p className="text-ink-soft">{description}</p>}
                   <ButtonLink href={`/courts/${court.slug}`} className="mt-auto w-fit">
                     Book a time slot
                   </ButtonLink>
@@ -131,4 +143,3 @@ export default async function CourtsPage({ searchParams }: Props = {}) {
     </div>
   )
 }
-
