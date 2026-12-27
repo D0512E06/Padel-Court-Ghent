@@ -22,7 +22,7 @@ function getUpcomingWedFriSlots(count = 8) {
       const mm = String(cursor.getMonth() + 1).padStart(2, '0')
       const dd = String(cursor.getDate()).padStart(2, '0')
       const iso = `${yyyy}-${mm}-${dd}`
-      const weekday = day === 3 ? 'Woensdag' : 'Vrijdag'
+      const weekday = day === 3 ? 'Wednesday' : 'Friday'
       slots.push({ value: iso, label: `${weekday} ${dd}/${mm}/${yyyy} — 19:00` })
     }
     cursor.setDate(cursor.getDate() + 1)
@@ -40,7 +40,7 @@ export function LessonOptions() {
   const [playerName, setPlayerName] = useState('')
   const [email, setEmail] = useState('')
   const [notes, setNotes] = useState('')
-  const [extra, setExtra] = useState('') // valstrikveld voor bots
+  const [extra, setExtra] = useState('') // honeypot field to catch bots
   const [submitting, setSubmitting] = useState(false)
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null)
 
@@ -69,14 +69,14 @@ export function LessonOptions() {
       } else {
         setFeedback({
           ok: true,
-          text: `Aanvraag opgeslagen (nr. ${res.id}) voor ${currentLesson.label} op ${slotDate} om 19:00.`,
+          text: `Request saved (ID: ${res.id}) for ${currentLesson.label} on ${slotDate} at 19:00.`,
         })
         setPlayerName('')
         setEmail('')
         setNotes('')
       }
     } catch {
-      setFeedback({ ok: false, text: 'Er ging iets mis bij het versturen. Probeer opnieuw.' })
+      setFeedback({ ok: false, text: 'Something went wrong while submitting. Please try again.' })
     } finally {
       setSubmitting(false)
     }
@@ -85,7 +85,7 @@ export function LessonOptions() {
   return (
     <form onSubmit={handleSubmit} className="grid gap-5 rounded-xl border p-6">
       <div className="grid gap-2">
-        <label htmlFor="lesson-select" className="font-medium">Les</label>
+        <label htmlFor="lesson-select" className="font-medium">Lesson</label>
         <select
           id="lesson-select"
           value={lessonId}
@@ -101,7 +101,7 @@ export function LessonOptions() {
       </div>
 
       <fieldset className="grid gap-2">
-        <legend className="font-medium">Materiaal</legend>
+        <legend className="font-medium">Gear</legend>
         <label className="flex items-center gap-2">
           <input
             type="radio"
@@ -109,7 +109,7 @@ export function LessonOptions() {
             checked={gearOption === 'none'}
             onChange={() => setGearOption('none')}
           />
-          Enkel les (€{currentLesson.basePrice})
+          Lesson only (€{currentLesson.basePrice})
         </label>
         <label className="flex items-center gap-2">
           <input
@@ -118,13 +118,13 @@ export function LessonOptions() {
             checked={gearOption === 'included'}
             onChange={() => setGearOption('included')}
           />
-          Les + materiaal (€{currentLesson.basePrice + currentLesson.gearPrice})
+          Lesson + gear (€{currentLesson.basePrice + currentLesson.gearPrice})
         </label>
       </fieldset>
 
       <div className="grid gap-2">
         <label htmlFor="slot-select" className="font-medium">
-          Datum en tijdslot (enkel woensdag &amp; vrijdag om 19:00)
+          Date and time slot (Wednesday & Friday at 19:00)
         </label>
         <select
           id="slot-select"
@@ -142,7 +142,7 @@ export function LessonOptions() {
       </div>
 
       <div className="grid gap-2">
-        <label htmlFor="player-name" className="font-medium">Naam</label>
+        <label htmlFor="player-name" className="font-medium">Name</label>
         <input
           id="player-name"
           type="text"
@@ -155,7 +155,7 @@ export function LessonOptions() {
       </div>
 
       <div className="grid gap-2">
-        <label htmlFor="player-email" className="font-medium">E-mail</label>
+        <label htmlFor="player-email" className="font-medium">Email</label>
         <input
           id="player-email"
           type="email"
@@ -167,7 +167,7 @@ export function LessonOptions() {
       </div>
 
       <div className="grid gap-2">
-        <label htmlFor="lesson-notes" className="font-medium">Opmerking (optioneel)</label>
+        <label htmlFor="lesson-notes" className="font-medium">Notes (optional)</label>
         <textarea
           id="lesson-notes"
           value={notes}
@@ -178,7 +178,7 @@ export function LessonOptions() {
         />
       </div>
 
-      {/* Verborgen valstrikveld */}
+      {/* Hidden honeypot field */}
       <input
         type="text"
         name="extra"
@@ -191,13 +191,13 @@ export function LessonOptions() {
       />
 
       <div className="flex items-center justify-between border-t pt-4">
-        <p className="font-semibold">Totaal: €{totalPrice}</p>
+        <p className="font-semibold">Total: €{totalPrice}</p>
         <button
           type="submit"
           disabled={submitting}
           className="rounded bg-black px-4 py-2 text-white disabled:opacity-50"
         >
-          {submitting ? 'Bezig met opslaan...' : 'Les aanvragen'}
+          {submitting ? 'Submitting...' : 'Request Lesson'}
         </button>
       </div>
 
