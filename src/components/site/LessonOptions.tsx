@@ -4,10 +4,30 @@ import { useState, type FormEvent } from 'react'
 import { saveLessonRequest, type LessonRequestInput } from '@/tasks/lessons/saveLessonRequest'
 
 const LESSONS = [
-  { id: 'starter', label: 'Starter Lesson (60 min)', basePrice: 45, gearPrice: 8 },
-  { id: 'group', label: 'Group Coaching (60 min)', basePrice: 70, gearPrice: 16 },
-  { id: 'tactics', label: 'Match Tactics Clinic (90 min)', basePrice: 95, gearPrice: 16 },
+  {
+    id: 'private',
+    label: 'Private lesson (1 player, 60 min)',
+    players: 1,
+    basePricePerPlayer: 45,
+    gearPricePerSet: 8,
+  },
+  {
+    id: 'duo',
+    label: 'Duo lesson (2 players, 60 min)',
+    players: 2,
+    basePricePerPlayer: 45,
+    gearPricePerSet: 8,
+  },
+  {
+    id: 'group',
+    label: 'Group coaching (4 players, 60 min)',
+    players: 4,
+    basePricePerPlayer: 45,
+    gearPricePerSet: 8,
+  },
 ] as const
+
+type LessonId = (typeof LESSONS)[number]['id']
 
 function getUpcomingWedFriSlots(count = 8) {
   const slots: { value: string; label: string }[] = []
@@ -34,8 +54,8 @@ function getUpcomingWedFriSlots(count = 8) {
 const SLOTS = getUpcomingWedFriSlots(8)
 
 export function LessonOptions() {
-  const [lessonId, setLessonId] = useState<LessonRequestInput['lessonId']>('starter')
-  const [gearOption, setGearOption] = useState<LessonRequestInput['gearOption']>('none')
+  const [lessonId, setLessonId] = useState<LessonId>('group')
+  const [gearSets, setGearSets] = useState<number>(4)
   const [slotDate, setSlotDate] = useState<string>(SLOTS[0]?.value ?? '')
   const [playerName, setPlayerName] = useState('')
   const [email, setEmail] = useState('')
@@ -45,8 +65,16 @@ export function LessonOptions() {
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null)
 
   const currentLesson = LESSONS.find((l) => l.id === lessonId) ?? LESSONS[0]
-  const totalPrice =
-    gearOption === 'included' ? currentLesson.basePrice + currentLesson.gearPrice : currentLesson.basePrice
+  const clampedGearSets = Math.min(gearSets, currentLesson.players)
+  const baseTotal = currentLesson.basePricePerPlayer * currentLesson.players
+  const gearTotal = currentLesson.gearPricePerSet * clampedGearSets
+  const totalPrice = baseTotal + gearTotal
+
+  function handleLessonChange(nextId: LessonId) {
+    setLessonId(nextId)
+    const nextLesson = LESSONS.find((l) => l.id === nextId) ?? LESSONS[0]
+    setGearSets(nextLesson.players)
+  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
@@ -54,22 +82,31 @@ export function LessonOptions() {
     setFeedback(null)
 
     try {
-      const res = await saveLessonRequest({
+      const payload = {
         playerName,
         email,
-        lessonId,
-        gearOption,
+        lessonId: lessonId as LessonRequestInput['lessonId'],
+        gearOption: clampedGearSets > 0 ? 'included' : 'none',
+        playerCount: currentLesson.players,
+        gearSets: clampedGearSets,
+        totalPrice,
         slotDate,
         notes,
         extra,
-      })
+      } as LessonRequestInput & {
+        playerCount: number
+        gearSets: number
+        totalPrice: number
+      }
+
+      const res = await saveLessonRequest(payload)
 
       if (!res.ok) {
         setFeedback({ ok: false, text: res.message })
       } else {
         setFeedback({
           ok: true,
-          text: `Request saved (ID: ${res.id}) for ${currentLesson.label} on ${slotDate} at 19:00.`,
+          text: `Request saved (ID: ${res.id}) for ${currentLesson.label}, ${currentLesson.players} player(s) and ${clampedGearSets} gear set(s) on ${slotDate} at 19:00.`,
         })
         setPlayerName('')
         setEmail('')
@@ -85,46 +122,57 @@ export function LessonOptions() {
   return (
     <form onSubmit={handleSubmit} className="grid gap-5 rounded-xl border p-6">
       <div className="grid gap-2">
-        <label htmlFor="lesson-select" className="font-medium">Lesson</label>
+        <label htmlFor="lesson-select" className="font-medium">
+          Lesson formula
+        </label>
         <select
           id="lesson-select"
           value={lessonId}
-          onChange={(e) => setLessonId(e.target.value as LessonRequestInput['lessonId'])}
+          onChange={(e) => handleLessonChange(e.target.value as LessonId)}
           className="rounded border px-3 py-2"
         >
           {LESSONS.map((lesson) => (
             <option key={lesson.id} value={lesson.id}>
-              {lesson.label} — €{lesson.basePrice}
+              {lesson.label} — €{lesson.basePricePerPlayer * lesson.players} (€
+              {lesson.basePricePerPlayer} p.p.)
             </option>
           ))}
         </select>
       </div>
 
+      <div className="grid gap-1">
+        <span className="font-medium">Players</span>
+        <p className="rounded border px-3 py-2 text-sm text-ink-soft">
+          {currentLesson.players} {currentLesson.players === 1 ? 'player' : 'players'} (fixed for{' '}
+          {currentLesson.label.split(' (')[0].toLowerCase()})
+        </p>
+      </div>
+
       <fieldset className="grid gap-2">
-        <legend className="font-medium">Gear</legend>
-        <label className="flex items-center gap-2">
-          <input
-            type="radio"
-            name="gearOption"
-            checked={gearOption === 'none'}
-            onChange={() => setGearOption('none')}
-          />
-          Lesson only (€{currentLesson.basePrice})
-        </label>
-        <label className="flex items-center gap-2">
-          <input
-            type="radio"
-            name="gearOption"
-            checked={gearOption === 'included'}
-            onChange={() => setGearOption('included')}
-          />
-          Lesson + gear (€{currentLesson.basePrice + currentLesson.gearPrice})
-        </label>
+        <legend className="font-medium">Gear sets needed (own gear = €0 extra)</legend>
+        <div className="flex flex-wrap gap-2">
+          {Array.from({ length: currentLesson.players + 1 }, (_, count) => (
+            <button
+              key={count}
+              type="button"
+              onClick={() => setGearSets(count)}
+              className={`rounded border px-3 py-1.5 text-sm font-medium ${
+                clampedGearSets === count ? 'border-mint bg-mint/15 text-mint' : 'border-line'
+              }`}
+            >
+              {count}
+            </button>
+          ))}
+        </div>
+        <p className="text-xs text-ink-soft">
+          {clampedGearSets} of {currentLesson.players} players with gear (+€{gearTotal} • €
+          {currentLesson.basePricePerPlayer + currentLesson.gearPricePerSet} p.p. with gear)
+        </p>
       </fieldset>
 
       <div className="grid gap-2">
         <label htmlFor="slot-select" className="font-medium">
-          Date and time slot (Wednesday & Friday at 19:00)
+          Date and time slot (Wednesday &amp; Friday at 19:00)
         </label>
         <select
           id="slot-select"
@@ -142,7 +190,9 @@ export function LessonOptions() {
       </div>
 
       <div className="grid gap-2">
-        <label htmlFor="player-name" className="font-medium">Name</label>
+        <label htmlFor="player-name" className="font-medium">
+          Name
+        </label>
         <input
           id="player-name"
           type="text"
@@ -155,7 +205,9 @@ export function LessonOptions() {
       </div>
 
       <div className="grid gap-2">
-        <label htmlFor="player-email" className="font-medium">Email</label>
+        <label htmlFor="player-email" className="font-medium">
+          Email
+        </label>
         <input
           id="player-email"
           type="email"
@@ -167,7 +219,9 @@ export function LessonOptions() {
       </div>
 
       <div className="grid gap-2">
-        <label htmlFor="lesson-notes" className="font-medium">Notes (optional)</label>
+        <label htmlFor="lesson-notes" className="font-medium">
+          Notes (optional)
+        </label>
         <textarea
           id="lesson-notes"
           value={notes}
@@ -191,7 +245,13 @@ export function LessonOptions() {
       />
 
       <div className="flex items-center justify-between border-t pt-4">
-        <p className="font-semibold">Total: €{totalPrice}</p>
+        <div className="grid gap-0.5">
+          <p className="font-semibold">Total: €{totalPrice}</p>
+          <p className="text-xs text-ink-soft">
+            {currentLesson.players} players • {clampedGearSets} gear sets (€
+            {currentLesson.gearPricePerSet}/set)
+          </p>
+        </div>
         <button
           type="submit"
           disabled={submitting}
