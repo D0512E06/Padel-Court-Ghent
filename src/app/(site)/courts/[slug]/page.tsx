@@ -198,10 +198,10 @@ export default async function ClinicPage({ params }: Props) {
               className="grid gap-3 rounded-xl border-2 border-line bg-white/5 p-6"
             >
               <h2 id="equipment" className="text-2xl font-extrabold">
-                Available equipment
+                Rental gear at reception 
               </h2>
               <p className="text-sm text-ink-soft">
-                Need gear for your match? You can select these items for this court:
+                Click an item to view the 1-hour rental price and court suitability; rentals are arranged at reception.
               </p>
               <ul className="mt-1 flex flex-wrap gap-3">
                 {(clinic.equipment ?? []).map((item) =>
