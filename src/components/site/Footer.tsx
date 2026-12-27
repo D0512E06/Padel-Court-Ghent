@@ -15,6 +15,7 @@ const LINKS = [
   { href: '/contact', label: 'Contact' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/reviews', label: 'Reviews' },
+  { href: '/lessons', label: 'Lessons' },
 ]
 
 export function Footer() {

@@ -19,6 +19,7 @@ const LINKS = [
   { href: '/', label: 'Home' },
   { href: '/courts', label: 'Courts' },
   { href: '/opening-hours', label: 'Opening hours' },
+  { href: '/lessons', label: 'Lessons' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
   { href: '/reviews', label: 'Reviews' },
