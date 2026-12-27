@@ -78,6 +78,7 @@ export interface Config {
     throttle: Throttle;
     members: Member;
     reviews: Review;
+    'lesson-requests': LessonRequest;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -105,6 +106,7 @@ export interface Config {
     throttle: ThrottleSelect<false> | ThrottleSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
+    'lesson-requests': LessonRequestsSelect<false> | LessonRequestsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -407,6 +409,23 @@ export interface Review {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lesson-requests".
+ */
+export interface LessonRequest {
+  id: number;
+  playerName: string;
+  email: string;
+  lessonId: 'starter' | 'group' | 'tactics';
+  gearOption: 'none' | 'included';
+  totalPrice: number;
+  slotDate: string;
+  status: 'pending' | 'confirmed' | 'cancelled';
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -468,6 +487,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'reviews';
         value: number | Review;
+      } | null)
+    | ({
+        relationTo: 'lesson-requests';
+        value: number | LessonRequest;
       } | null);
   globalSlug?: string | null;
   user:
@@ -676,6 +699,22 @@ export interface ReviewsSelect<T extends boolean = true> {
   comment?: T;
   name?: T;
   approved?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lesson-requests_select".
+ */
+export interface LessonRequestsSelect<T extends boolean = true> {
+  playerName?: T;
+  email?: T;
+  lessonId?: T;
+  gearOption?: T;
+  totalPrice?: T;
+  slotDate?: T;
+  status?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }
