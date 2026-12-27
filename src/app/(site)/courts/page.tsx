@@ -54,48 +54,16 @@ export default async function CourtsPage({ searchParams }: Props = {}) {
         intro="Reserve a padel court for your next match. Book a time slot first, so your court is ready for you."
         image={imageFrom(picture)}
       />
-
-      {/* Styled Equipment filter bar: keeps GET behavior for no-JS, bookmarks, and tests */}
-      <form
-        method="get"
-        className="flex flex-wrap items-end justify-between gap-4 rounded-xl border-2 border-line bg-white/5 p-5"
-      >
-        <div className="grid gap-1">
-          <Label htmlFor="equipment" className="text-base font-bold text-mint">
-            Need equipment for your match?
-          </Label>
-          <p className="text-sm text-ink-soft">
-            Select gear to see which courts offer it on site.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-end gap-3">
-          <NativeSelect id="equipment" name="equipment" defaultValue={chosen?.slug ?? ''}>
-            <NativeSelectOption value="">All equipment</NativeSelectOption>
-            {choices.map((item) => (
-              <NativeSelectOption key={item.id} value={item.slug}>
-                {item.name}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
-          <Button type="submit">Show courts</Button>
-          {chosen && (
-            <Link
-              href="/courts"
-              className="pb-2 text-sm font-semibold underline underline-offset-4 hover:text-mint"
-            >
-              Reset
-            </Link>
-          )}
-        </div>
-      </form>
-
       {/* role="status": a screen reader reads out how many courts the filter left. */}
       <p role="status" className="text-lg font-semibold">
         {chosen ? `Courts with ${chosen.name}: ` : 'All courts: '}
         <span className="text-mint">{courts.length}</span>
       </p>
 
+
+      
+
+      
       {courts.length === 0 && !chosen ? (
         <Notice tone="warning" label="Not open yet" className="max-w-3xl">
           <p className="font-heading text-xl font-extrabold">Court bookings open soon - check back shortly</p>
@@ -140,6 +108,40 @@ export default async function CourtsPage({ searchParams }: Props = {}) {
           })}
         </ul>
       )}
-    </div>
+    {/* Styled Equipment filter bar: keeps GET behavior for no-JS, bookmarks, and tests */}
+      <form
+  method="get"
+  className="mt-2 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/15 border-l-4 border-l-mint bg-white/[0.03] px-5 py-4"
+      >
+        <div className="grid gap-1">
+          <Label htmlFor="equipment" className="text-base font-bold text-mint">
+            Gear availability by court type
+          </Label>
+          <p className="text-sm text-ink-soft">
+            Choose equipment to see which indoor or outdoor courts offer it for rent.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-end gap-3">
+          <NativeSelect id="equipment" name="equipment" defaultValue={chosen?.slug ?? ''}>
+            <NativeSelectOption value="">All equipment</NativeSelectOption>
+            {choices.map((item) => (
+              <NativeSelectOption key={item.id} value={item.slug}>
+                {item.name}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
+          <Button type="submit">Show courts</Button>
+          {chosen && (
+            <Link
+              href="/courts"
+              className="pb-2 text-sm font-semibold underline underline-offset-4 hover:text-mint"
+            >
+              Reset
+            </Link>
+          )}
+        </div>
+      </form>
+      </div>
   )
 }
