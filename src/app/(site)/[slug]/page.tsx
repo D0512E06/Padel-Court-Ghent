@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { PlainPage } from '@/components/site/PlainPage'
 import { findPage, pageMetadata } from '@/lib/pages'
+import { LessonOptions } from '@/components/site/LessonOptions'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,5 +23,15 @@ export default async function PlainPageRoute({ params }: Props) {
   if (slug === 'home') permanentRedirect('/')
   const page = await findPage(slug)
   if (!page) notFound()
+  if (slug === 'lessons') {
+    return (
+      <div className="grid gap-6">
+        <PlainPage page={page} />
+        <div className="mx-auto w-full max-w-4xl px-6 pb-10 sm:px-10 lg:px-14">
+          <LessonOptions />
+        </div>
+      </div>
+    )
+  }
   return <PlainPage page={page} />
 }
