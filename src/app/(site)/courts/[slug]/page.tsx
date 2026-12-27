@@ -206,10 +206,10 @@ export default async function ClinicPage({ params }: Props) {
               <ul className="mt-1 flex flex-wrap gap-3">
                 {(clinic.equipment ?? []).map((item) =>
                   typeof item === 'object' ? (
-                    <li key={item.id}>
+                    <li key={item.id} className="shrink-0">
                       <Link
                         href={`/equipment/${item.slug}`}
-                        className="inline-block rounded-lg border-2 border-mint/60 bg-white/5 px-4 py-2 font-semibold transition-colors hover:border-mint hover:text-mint"
+                        className="inline-block whitespace-nowrap rounded-lg border-2 border-mint/60 bg-white/5 px-4 py-2 font-semibold transition-colors hover:border-mint hover:text-mint"
                       >
                         {item.name}
                       </Link>
