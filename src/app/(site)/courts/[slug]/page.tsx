@@ -209,7 +209,7 @@ export default async function ClinicPage({ params }: Props) {
                     <li key={item.id} className="shrink-0">
                       <Link
                         href={`/equipment/${item.slug}`}
-                        className="inline-block whitespace-nowrap rounded-lg border-2 border-mint/60 bg-white/5 px-4 py-2 font-semibold transition-colors hover:border-mint hover:text-mint"
+                        className="block w-max whitespace-nowrap rounded-lg border-2 border-mint/60 bg-white/5 px-4 py-2 font-semibold transition-colors hover:border-mint hover:text-mint"
                       >
                         {item.name}
                       </Link>
